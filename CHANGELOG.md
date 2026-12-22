@@ -1,1 +1,33 @@
 # Decision log — Mini-shop (Task 3)
+
+## 2026-12-22 — Routing structure
+
+- **Did:** Chose a catalog route and a product-details route, with the cart as a dropdown panel.
+- **Options considered:** A single page without routing or multiple routes; weighed navigation needs and setup cost. Read `docs/router.md` and Features 4/9 in `docs/TASK.md`.
+- **Decision & justification:** Two routes (catalog and product page), with a dropdown cart — “This better matches user scenarios and navigation.”
+- **Concepts explained:** The task does not prescribe a page count or a specific cart UI, but requires the cart summary to persist across navigation.
+- **TODO:** None.
+
+## 2026-12-22 — Routing library
+
+- **Did:** Chose React Router for the catalog and product-details routes.
+- **Options considered:** React Router or TanStack Router; weighed prior familiarity, setup, and fit with the app stack. Read `docs/router.md`.
+- **Decision & justification:** React Router — “I tried TanStack in the previous task, and now I want to practice with React Router.”
+- **Concepts explained:** A router maps URLs to page components, enabling the cart UI to remain available across route changes.
+- **TODO:** None.
+
+## 2026-12-22 — Router and page scaffolding
+
+- **Did:** Added React Router route definitions for the catalog (`/`), product details (`/product/:productId`), and a not-found page. Added placeholder page components and mounted the cart summary outside the routes so it remains present during navigation.
+- **Options considered:** Followed the previously logged choice of React Router and two routes; see the routing decisions above.
+- **Decision & justification:** Used the previously logged decision: “I tried TanStack in the previous task, and now I want to practice with React Router.” The catalog and product page structure was chosen to match user scenarios and navigation.
+- **Concepts explained:** The cart summary is currently a placeholder, not yet a functional dropdown or cart implementation.
+- **TODO:** Implement page content and cart behavior.
+
+## 2026-12-22 — Data router and product API
+
+- **Did:** Changed routing to `createBrowserRouter` and `RouterProvider`. Connected the catalog loader to Fake Store API and rendered its products; added an API method to request a product by ID and a route error page.
+- **Options considered:** The existing router setup and React Router's data router.
+- **Decision & justification:** Chose the data router to use a loader.
+- **Concepts explained:** None in this step.
+- **TODO:** Connect the product-details request to its route and page; implement the remaining catalog and cart behavior.
