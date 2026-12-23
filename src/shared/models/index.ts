@@ -1,1 +1,1 @@
-export * from './product';
+export type { Product, Rating } from './product';

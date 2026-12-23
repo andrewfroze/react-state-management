@@ -22,6 +22,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@react-buddy/ide-toolbox": "^2.5.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

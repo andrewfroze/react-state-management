@@ -31,3 +31,11 @@
 - **Decision & justification:** Chose the data router to use a loader.
 - **Concepts explained:** None in this step.
 - **TODO:** Connect the product-details request to its route and page; implement the remaining catalog and cart behavior.
+
+## 2026-12-23 — Catalog card design
+
+- **Did:** Created the catalog card design with product images, titles, prices, and ratings; added card hover styling and a responsive grid layout.
+- **Options considered:** Not discussed; this entry records completed work.
+- **Decision & justification:** The design implementation is present in the working tree; no separate rationale was provided.
+- **Concepts explained:** The catalog grid renders a `ProductCard` for each product, and the rating label visually represents a value on a five-star scale.
+- **TODO:** None.

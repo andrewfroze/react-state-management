@@ -1,10 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
-import CatalogPage from '@/pages/CatalogPage';
-import NotFoundPage from '@/pages/NotFoundPage';
-import ProductDetailsPage from '@/pages/ProductDetailsPage';
-import productsAPI from '@/shared/api/productsAPI';
-import ErrorPage from '@/pages/ErrorPage';
-import RootLayout from '@/app/router/RootLayout.tsx';
+import { productsAPI } from '@/shared';
+import RootLayout from '@/app/router/RootLayout';
+import { CatalogPage, NotFoundPage, ProductDetailsPage, ErrorPage } from '@/pages';
 
 const productsLoader = async () => {
   const products = await productsAPI.getAllProducts();

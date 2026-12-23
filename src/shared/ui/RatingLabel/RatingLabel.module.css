@@ -1,0 +1,31 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ratingStars {
+  position: relative;
+  display: inline-block;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.ratingEmpty {
+  color: #d1d5db;
+}
+
+.ratingFilled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #facc15;
+}
+
+.rating__value {
+  font-size: 14px;
+  font-weight: 600;
+}

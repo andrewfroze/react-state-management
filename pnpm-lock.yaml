@@ -166,6 +166,9 @@ importers:
 
   .:
     dependencies:
+      '@react-buddy/ide-toolbox':
+        specifier: ^2.5.0
+        version: 2.5.0(react@19.3.0)
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -580,6 +583,11 @@ packages:
     resolution: {integrity: sha512-oxMK4vllB9RK5NQ2l1pq1IfOf2AvnEuj/vYGDj0H2nMtmtZpKtCwt/l00GEO6xjGfpBNAvjovvYdCm50dRQkpQ==}
     engines: {node: '>=20'}
     hasBin: true
+
+  '@react-buddy/ide-toolbox@2.5.0':
+    resolution: {integrity: sha512-ev2BZUeCymJfKuV3M+rQzdVZYlAacid8GexD3TtP0S+UBCBbH6ZCdkbx2eJoh/X+CEWFctg+2ppxIoaK52A7Rw==}
+    peerDependencies:
+      react: ^17.0.0 || ^18.0.0 || ^19.0.0
 
   '@remix-run/route-pattern@0.22.1':
     resolution: {integrity: sha512-czdGJWh09Lapvcqt7Vb09KlrU2PhRJ8xQaI+AItTuD9aDJ5MAgxnS38lnys6Ll+6RJEqPiaUqTwIQhVLwFvv+w==}
@@ -1650,6 +1658,10 @@ snapshots:
   '@playwright/test@1.63.0':
     dependencies:
       playwright: 1.63.0
+
+  '@react-buddy/ide-toolbox@2.5.0(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
 
   '@remix-run/route-pattern@0.22.1': {}
 

@@ -1,1 +1,2 @@
-export { default as LoadingIndicator } from './LoadingIndicator';
+export { LoadingIndicator } from './LoadingIndicator';
+export { RatingLabel } from './RatingLabel';

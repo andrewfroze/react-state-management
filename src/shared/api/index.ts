@@ -1,1 +1,1 @@
-export * from './productsAPI';
+export { productsAPI } from './productsAPI';

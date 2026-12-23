@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import CartSummary from '@/widgets/CartSummary';
+import { CartSummary } from '@/widgets';
 import { LoadingIndicator } from '@/shared';
 
 const RootLayout = () => {

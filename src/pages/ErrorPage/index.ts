@@ -1,1 +1,1 @@
-export { default } from './ErrorPage.tsx';
+export { ErrorPage } from './ErrorPage.tsx';

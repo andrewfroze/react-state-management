@@ -1,6 +1,6 @@
 import { useNavigation } from 'react-router-dom';
 
-const LoadingIndicator = () => {
+export const LoadingIndicator = () => {
   const navigation = useNavigation();
 
   if (navigation.state === 'idle') {
@@ -9,5 +9,3 @@ const LoadingIndicator = () => {
 
   return <div className="loader">Loading...</div>;
 };
-
-export default LoadingIndicator;

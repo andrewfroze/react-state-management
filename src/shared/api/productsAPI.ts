@@ -1,6 +1,6 @@
-import type { Product } from '../models/product.ts';
+import type { Product } from '@/shared';
 
-const productsAPI = {
+export const productsAPI = {
   getAllProducts: (): Promise<Product[]> => {
     return fetch('https://fakestoreapi.com/products').then((response) => response.json());
   },
@@ -9,5 +9,3 @@ const productsAPI = {
     return fetch(`https://fakestoreapi.com/products/${id}`).then((response) => response.json());
   },
 };
-
-export default productsAPI;

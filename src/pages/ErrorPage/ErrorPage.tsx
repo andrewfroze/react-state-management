@@ -1,6 +1,6 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
 
-const ErrorPage = () => {
+export const ErrorPage = () => {
   const error = useRouteError();
 
   if (isRouteErrorResponse(error)) {
@@ -17,5 +17,3 @@ const ErrorPage = () => {
 
   return <h2>An unknown error occurred.</h2>;
 };
-
-export default ErrorPage;
