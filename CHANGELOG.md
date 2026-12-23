@@ -39,3 +39,11 @@
 - **Decision & justification:** The design implementation is present in the working tree; no separate rationale was provided.
 - **Concepts explained:** The catalog grid renders a `ProductCard` for each product, and the rating label visually represents a value on a five-star scale.
 - **TODO:** None.
+
+## 2026-12-23 — Product details page
+
+- **Did:** Added product details page content and styling to display the product image, rating, title, description, and price using the product provided by the route loader.
+- **Options considered:** Not discussed; this entry records completed work.
+- **Decision & justification:** The product information page was added; no separate rationale was provided.
+- **Concepts explained:** The page reads its product data with React Router's `useLoaderData`.
+- **TODO:** None.

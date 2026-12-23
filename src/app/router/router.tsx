@@ -1,17 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom';
-import { productsAPI } from '@/shared';
 import RootLayout from '@/app/router/RootLayout';
 import { CatalogPage, NotFoundPage, ProductDetailsPage, ErrorPage } from '@/pages';
-
-const productsLoader = async () => {
-  const products = await productsAPI.getAllProducts();
-
-  if (!products || products.length === 0) {
-    throw new Error('No products found');
-  }
-
-  return products;
-};
+import { productsLoader } from './loaders/productsLoader/productsLoader';
+import { productDetailsLoader } from './loaders/productDetailsLoader/productDetailsLoader';
 
 const router = createBrowserRouter(
   [
@@ -26,6 +17,7 @@ const router = createBrowserRouter(
         },
         {
           path: '/product/:productId',
+          loader: productDetailsLoader,
           element: <ProductDetailsPage />,
         },
         {

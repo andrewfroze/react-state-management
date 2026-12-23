@@ -1,13 +1,15 @@
 import { Outlet } from 'react-router-dom';
-import { CartSummary } from '@/widgets';
 import { LoadingIndicator } from '@/shared';
+import { Header } from '@/widgets';
 
 const RootLayout = () => {
   return (
     <>
-      <LoadingIndicator />
-      <CartSummary />
-      <Outlet />
+      <Header />
+      <main>
+        <LoadingIndicator />
+        <Outlet />
+      </main>
     </>
   );
 };
