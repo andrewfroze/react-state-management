@@ -361,3 +361,11 @@
 - **Decision & justification:** Mark Features 1–6 implemented, with the unit smoke test still blocking a clean test result.
 - **Concepts explained:** A feature can be implemented while its current test harness still fails before reaching the assertion.
 - **TODO:** Fix the unit smoke test setup for `window.matchMedia` and update the stale `Mini-shop` heading expectation; the Playwright smoke spec also still expects `Mini-shop` and needs a later update.
+
+## 2026-12-24 — Initial route loading fallback
+
+- **Did:** Added the shared `LoadingIndicator` as the root route's `HydrateFallback` so it appears during initial loader work.
+- **Options considered:** Add a route-level fallback or investigate hydration configuration; checked whether `future.v7_partialHydration` or `hydrationData` is configured. See `docs/router.md` and the React Router route API.
+- **Decision & justification:** Use the same neutral loader for the initial fallback because it was planned for use everywhere.
+- **Concepts explained:** `RootLayout`'s navigation state covers route transitions, while `HydrateFallback` provides UI during initial route loading.
+- **TODO:** None.
