@@ -1,16 +1,8 @@
 import { type Product, productsAPI } from '@/shared';
+import type { LoaderFunctionArgs } from 'react-router';
 
-interface ProductDetailsLoaderProps {
-  params: {
-    productId: string;
-  };
-}
-
-export const productDetailsLoader = async ({
-  params,
-}: ProductDetailsLoaderProps): Promise<Product> => {
+export const productDetailsLoader = async ({ params }: LoaderFunctionArgs): Promise<Product> => {
   const { productId } = params;
-
   if (!productId) {
     throw new Error('No product ID provided');
   }
