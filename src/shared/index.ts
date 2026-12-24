@@ -1,6 +1,5 @@
 export type { Product, Rating } from './models';
 export { productsAPI } from './api';
-export { LoadingIndicator, RatingSection } from './ui';
+export { LoadingIndicator, RatingSection, ThemeToggle } from './ui';
 
-import './styles/normalize.css';
-import './styles/globals.css';
+import './styles';

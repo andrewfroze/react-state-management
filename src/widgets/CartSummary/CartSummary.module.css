@@ -1,0 +1,47 @@
+.cartButton {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.cartButton img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.cartButton:hover {
+  border-color: var(--color-primary);
+}
+
+.cartButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.cartCount {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  min-width: 19px;
+  height: 19px;
+  place-items: center;
+  padding: 0 4px;
+  border: 1px solid var(--color-surface);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--cart-badge-text);
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+}

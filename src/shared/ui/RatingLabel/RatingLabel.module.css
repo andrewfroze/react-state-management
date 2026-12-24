@@ -13,7 +13,7 @@
 }
 
 .ratingEmpty {
-  color: #d1d5db;
+  color: var(--rating-empty-color);
 }
 
 .ratingFilled {
@@ -22,7 +22,7 @@
   left: 0;
   overflow: hidden;
   white-space: nowrap;
-  color: #facc15;
+  color: var(--rating-filled-color);
 }
 
 .rating__value {

@@ -1,5 +1,6 @@
 import { RouterProvider } from 'react-router-dom';
-import router from '@/app/router/router.tsx';
+import router from '@/app/router/router';
+import { ThemeProvider } from '@/features/theme';
 
 /**
  * Placeholder starting point.
@@ -10,5 +11,9 @@ import router from '@/app/router/router.tsx';
  * record each decision in CHANGELOG.md.
  */
 export function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <ThemeProvider>
+      <RouterProvider router={router} />
+    </ThemeProvider>
+  );
 }

@@ -1,0 +1,85 @@
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-background: #f3ebd8;
+  --background-spot-one: rgb(168 154 127 / 10%);
+  --background-spot-two: rgb(214 106 54 / 8%);
+  --color-surface: #fff9eb;
+  --color-surface-muted: #e8dfc9;
+  --color-text: #263746;
+  --color-text-secondary: #477c91;
+  --color-border: #c9b99b;
+  --color-primary: #d66a36;
+  --color-primary-hover: #e18155;
+  --color-accent-secondary: #477c91;
+  --color-status: #477c91;
+  --card-surface: #f3ebd8;
+  --card-inner-surface: #fff9eb;
+  --card-media-surface: #e8dfc9;
+  --card-border: #c9b99b;
+  --card-price-color: #d66a36;
+  --rating-empty-color: #c9b99b;
+  --rating-filled-color: #d66a36;
+  --card-shadow: 0 4px 12px rgb(168 154 127 / 22%);
+  --card-hover-shadow: 0 8px 18px rgb(168 154 127 / 30%);
+  --font-technical: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --cart-button-background: #d66a36;
+  --cart-button-hover-background: #edac55;
+  --cart-button-text: #fff9eb;
+  --cart-button-hover-text: #263746;
+  --cart-badge-text: #fff9eb;
+  --card-image-shadow: drop-shadow(0 3px 5px rgb(71 124 145 / 25%));
+  --card-image-hover-shadow: drop-shadow(0 5px 9px rgb(71 124 145 / 42%));
+
+  --shadow: 0 4px 12px rgb(168 154 127 / 22%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-background: #050805;
+  --background-spot-one: rgb(56 124 59 / 10%);
+  --background-spot-two: rgb(130 255 104 / 7%);
+  --color-surface: #101c12;
+  --color-surface-muted: #172b19;
+  --color-text: #a6e99c;
+  --color-text-secondary: #4eaf4d;
+  --color-border: #387c3b;
+  --color-primary: #82ff68;
+  --color-primary-hover: #9aff83;
+  --color-accent-secondary: #63d75b;
+  --color-status: #4eaf4d;
+  --card-surface: #080d09;
+  --card-inner-surface: #101c12;
+  --card-media-surface: #172b19;
+  --card-border: #387c3b;
+  --card-price-color: #75f45d;
+  --rating-empty-color: #315a32;
+  --rating-filled-color: #a6e99c;
+  --card-shadow: 0 4px 14px rgb(99 215 91 / 10%);
+  --card-hover-shadow: 0 8px 20px rgb(99 215 91 / 18%);
+  --font-technical: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --cart-button-background: #18351b;
+  --cart-button-hover-background: #8aff6b;
+  --cart-button-text: #8aff6b;
+  --cart-button-hover-text: #18351b;
+  --cart-badge-text: #080d09;
+  --card-image-shadow: drop-shadow(0 0 6px rgb(130 255 104 / 30%));
+  --card-image-hover-shadow: drop-shadow(0 0 12px rgb(130 255 104 / 65%));
+
+  --shadow: 0 4px 16px rgb(99 215 91 / 12%);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(ellipse at 20% 30%, var(--background-spot-one), transparent 50%),
+    radial-gradient(ellipse at 80% 70%, var(--background-spot-two), transparent 45%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}

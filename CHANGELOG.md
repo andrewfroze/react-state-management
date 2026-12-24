@@ -71,3 +71,237 @@
 - **Decision & justification:** Chose the stretched link because it also removes the need to pass an `onClick` handler for navigation.
 - **Concepts explained:** Cart controls remain separate interactive elements from the navigation link.
 - **TODO:** Address selective store subscriptions.
+
+## 2026-12-24 — Theme visual direction
+
+- **Did:** Recorded the proposed light and dark palettes and visual direction; no theme implementation was added in this step.
+- **Options considered:** Light Atomic Age styling and dark terminal styling, with CSS color variables, background gradients, noise texture, and distressed card borders.
+- **Decision & justification:** The student supplied the visual direction and palette; a separate justification was not provided.
+- **Concepts explained:** None in this step.
+- **TODO:** Decide the Context interface and implement the theme in small steps.
+
+## 2026-12-24 — Theme Context interface
+
+- **Did:** Created a theme context and provider exposing the current theme and `toggleTheme`, and added a theme switch.
+- **Options considered:** Exposing the current theme with `toggleTheme` or with `setTheme`; considered what actions consumers need. See `docs/context-api.md` → Understanding Context API.
+- **Decision & justification:** Chose `toggleTheme` because there are only two themes and consumers cannot accidentally pass an incorrect value.
+- **Concepts explained:** The selected theme must be connected to the `data-theme` CSS selectors for the styles to change.
+- **TODO:** Connect the theme state to the CSS selectors and apply the chosen visual direction.
+
+## 2026-12-24 — Applying the theme
+
+- **Did:** Set `data-theme` on the document root in an effect synchronized with the current theme.
+- **Options considered:** A root `data-theme` attribute set by `useEffect` or a class on a React container; compared application-wide coverage and compatibility with existing CSS selectors.
+- **Decision & justification:** Chose `data-theme` in `useEffect` because there is no need to adapt the classes.
+- **Concepts explained:** The effect keeps the document attribute in sync with the current context value.
+- **TODO:** Apply the chosen visual direction.
+
+**2026-12-24 — Note:** The student requested applying the theme and polishing the markup throughout the app at once; continued with a smaller, student-directed step instead.
+
+## 2026-12-24 — Page background
+
+- **Did:** Applied the chosen light and dark background colors with theme-specific radial gradients.
+- **Options considered:** Background, product cards, or cart panel; considered visibility across pages and readability, using `src/shared/styles/themes.css`.
+- **Decision & justification:** Start with the page background because it conveys the theme's main message.
+- **Concepts explained:** Theme-specific CSS variables allow the same background rule to respond to the document's `data-theme`.
+- **TODO:** Add the proposed noise texture and continue with other themed surfaces.
+
+## 2026-12-24 — Header theme and title
+
+- **Did:** Added the "Mini-shop" heading and styled the header, cart button, and theme switch using theme variables.
+- **Options considered:** Follow the existing light and dark theme variables when styling the header and its controls.
+- **Decision & justification:** Use "Mini-shop" as the heading; the student expects it to address the existing failing test.
+- **Concepts explained:** A heading in the shared header can appear on both catalog and product routes.
+- **TODO:** The existing test still fails because jsdom does not provide `window.matchMedia`; revisit the test setup.
+
+## 2026-12-24 — Product card theme
+
+- **Did:** Applied theme colors to product cards and added a green image glow in the dark theme that strengthens on hover.
+- **Options considered:** Leave images on a dark surface or place them on a light backing; considered image readability and visual consistency.
+- **Decision & justification:** Keep the dark backing with a subtle green shadow that becomes stronger on hover; a separate reason was not stated.
+- **Concepts explained:** CSS theme variables can adapt card surfaces, borders, and image shadows to the selected theme.
+- **TODO:** Check the result with representative product images.
+
+## 2026-12-24 — Cart control styling
+
+- **Did:** Styled add-to-cart and quantity buttons with theme-specific colors, hover and keyboard-focus states, and a disabled state for quantity controls.
+- **Options considered:** Outlined or accent-filled buttons; considered visibility, readability in both themes, and disabled states.
+- **Decision & justification:** Use outlines in the dark theme because they match the Fallout aesthetic, filling them green on hover; use filled buttons in the light theme that lighten on hover.
+- **Concepts explained:** Theme variables can define different button states while keeping control styles consistent.
+- **TODO:** Check the controls visually in both themes.
+
+## 2026-12-24 — Cart item layout
+
+- **Did:** Chose a vertical layout for cart item records.
+- **Options considered:** Table columns or vertically stacked item records; weighed small-screen fit and the need to align values across records. Read `docs/TASK.md` → Features 3–4 and inspected `CartPanel.tsx` / `CartItem.tsx`.
+- **Decision & justification:** Vertical item records — “they’ll look good on a small screen and don’t need alignment between records.”
+- **Concepts explained:** Layout choice affects how product, quantity, price, and removal controls group together.
+- **TODO:** Apply the layout and title treatment in the cart styling step.
+
+## 2026-12-24 — Cart title length
+
+- **Did:** Chose to show product titles across multiple lines with a height limit.
+- **Options considered:** One-line ellipsis or a multi-line height limit; weighed panel compactness against how much of each title remains visible.
+- **Decision & justification:** Multi-line title with a height limit — “to show more information.”
+- **Concepts explained:** A visual clamp can preserve more of a title while keeping rows bounded.
+- **TODO:** Apply the title treatment in the cart styling step.
+
+## 2026-12-24 — Cart panel visual direction
+
+- **Did:** Chose to carry the product card styling into cart labels and buttons, and add `VAULT TERMINAL // 2077` to the panel.
+- **Options considered:** Basic theme variable styling or adding details from the card concepts; weighed visual continuity and whether decorative details fit the cart. Reviewed the supplied card concept and existing product card CSS.
+- **Decision & justification:** Reuse the card button and label styling, with the technical caption on the panel, to carry the same atmosphere into the cart.
+- **Concepts explained:** Shared theme variables keep interactive controls consistent while component CSS handles layout and decorative details.
+- **TODO:** Review the panel in both themes.
+
+## 2026-12-24 — Cart panel styling
+
+- **Did:** Styled CartPanel and CartItem with theme variables, a terminal caption, stacked item records, three-line title clamping, and card-consistent buttons.
+- **Options considered:** Followed the logged choices for vertical records, multi-line title display, and card styling continuity.
+- **Decision & justification:** Applied the previously chosen layout and visual direction.
+- **Concepts explained:** CSS line clamping bounds long titles while retaining multiple visible lines; theme variables keep the panel adaptable to light and dark modes.
+- **TODO:** Review the panel visually in both themes.
+
+## 2026-12-24 — Cart scrollbar colors
+
+- **Did:** Colored the item list scrollbar with theme surface and accent variables, including a hover state.
+- **Options considered:** Theme-aware thumb and track colors or leaving the browser default; considered consistency with the cart panel in both themes.
+- **Decision & justification:** Use theme colors so the scrollbar matches the active theme.
+- **Concepts explained:** `scrollbar-color` covers browsers that support the standard property; WebKit pseudo-elements style Chromium and Safari scrollbars.
+- **TODO:** Review the panel and scrollbar in both themes.
+
+## 2026-12-24 — Centralized mock palette
+
+- **Did:** Chose to update the shared light and dark theme colors from the supplied card concept and keep card-only surfaces in shared theme variables.
+- **Options considered:** Replace shared palette values together or isolate card colors locally; weighed cross-app consistency against component-specific colors. Read `themes.css` and `ProductCard.module.css` and reviewed the supplied mock.
+- **Decision & justification:** Update common colors and add any card-specific variables centrally “so the whole color palette is managed in one place.”
+- **Concepts explained:** Shared CSS custom properties let components inherit theme changes; component-specific tokens can still live in the same theme definitions.
+- **TODO:** Adapt the card typography, labels, and SVG artwork to the mock.
+
+## 2026-12-24 — Applying the mock palette
+
+- **Did:** Updated shared light and dark colors in `themes.css`, added centrally managed card surface, border, price, and technical font tokens, and connected the product card surface to its card tokens.
+- **Options considered:** Applied the previously chosen shared palette and card-specific token approach.
+- **Decision & justification:** Followed the supplied mock values and kept card-only colors in the shared theme file.
+- **Concepts explained:** The same token names can hold different values under each `data-theme`, while card tokens allow targeted surfaces.
+- **TODO:** Adapt the product card to the supplied labels and theme-specific icons.
+
+## 2026-12-24 — Product card mock details
+
+- **Did:** Chose the mock's shop names and theme-specific header icons for the product cards.
+- **Options considered:** Use the supplied light/dark labels and icons, or keep one shared shop label and icon; weighed fidelity to the mock and the theme atmosphere.
+- **Decision & justification:** Use `WASTELAND` / `ATOMIC SHOP` as the shop name and place the matching theme icon at the right of the card header “for atmosphere.”
+- **Concepts explained:** Theme context can select decorative artwork while CSS variables handle theme-specific color.
+- **TODO:** Review the adapted product cards in both themes.
+
+## 2026-12-24 — Product card mock styling
+
+- **Did:** Added theme-specific shop names and SVG marks, technical taglines, product ID labels, inset product image surfaces, prices, purchase controls, ratings, and catalog status labels to the product cards.
+- **Options considered:** Followed the supplied mock while preserving existing product navigation, rating, and cart quantity behavior.
+- **Decision & justification:** Applied the provided light/dark mock direction and its theme-specific names and icons.
+- **Concepts explained:** Theme context selects the decorative name and SVG; CSS variables provide colors and card-specific surfaces.
+- **TODO:** Review the adapted product cards in both themes.
+
+## 2026-12-24 — Store header and card refinements
+
+- **Did:** Moved the store name, tagline, and theme icon into the app header; replaced the light icon with a no-fill atomic mark; centered cart controls; adjusted light image shadows and dark button/star colors; set theme-specific status copy; fixed the full-card link stacking so controls remain clickable.
+- **Options considered:** Store branding in product cards or the shared header; a filled or line-based light icon; reviewed the header and card stacking styles and the available product data.
+- **Decision & justification:** Put `WASTELAND` / `ATOMIC SHOP` and the corresponding symbol in the store header. Use `AVAILABLE` in dark and `IN STOCK` in light as requested for the mock atmosphere.
+- **Concepts explained:** The card-wide anchor overlay must sit below cart controls; SVG stroke-only paths avoid unintended fills.
+- **TODO:** Visually review the header and cards in both themes.
+
+## 2026-12-24 — Product card labels and alignment
+
+- **Did:** Set theme-specific purchase labels and product ID prefixes, and made the product record stretch so card actions align across each catalog row.
+- **Options considered:** Followed the requested light/dark copy and compared natural content height with a flexible record area for row alignment.
+- **Decision & justification:** Use `PURCHASE` / `ITEM` in dark and `BUY NOW` / `PRODUCT` in light, with equal-height records so row actions line up.
+- **Concepts explained:** A flex-growing inner record lets its action area settle at the same bottom position when grid cards share a row height.
+- **TODO:** Visually review button alignment across a row in both themes.
+
+## 2026-12-24 — Product card purchase row
+
+- **Did:** Moved the price next to the purchase button or quantity counter at the bottom of each card.
+- **Options considered:** Keep the price near the title or group it with the purchase controls; considered scan order and the bottom alignment across cards.
+- **Decision & justification:** Group price and action at the bottom as requested.
+- **Concepts explained:** A full-width flex row keeps price and action on opposite sides while the inner record pushes the row to its bottom edge.
+- **TODO:** Visually review the purchase row in both themes.
+
+## 2026-12-24 — Theme content in context
+
+- **Did:** Moved theme-dependent shop copy and brand asset selection into ThemeContext, added text/asset getters, and moved both theme marks into `src/shared/assets`.
+- **Options considered:** Let each component branch on the active theme or expose semantic content getters from the context; considered keeping theme selection logic in one place. Read the existing theme context/provider and inspected its consumers.
+- **Decision & justification:** Keep theme-dependent copy and asset selection inside the context so consumers request semantic values instead of checking the active theme.
+- **Concepts explained:** A context can expose semantic getter methods while the provider owns the mapping from current state to display content.
+- **TODO:** Review theme-dependent content and icon in both themes.
+
+## 2026-12-24 — Mobile header and cart icon
+
+- **Did:** Reflowed the header on narrow screens and replaced the Cart Summary text button with a theme-specific SVG icon and item-count badge.
+- **Options considered:** Keep the text button or use the supplied icon concept; compared header width and the space needed for the theme toggle and navigation.
+- **Decision & justification:** Use the icon and count badge and place mobile header content in two rows so the controls fit.
+- **Concepts explained:** The theme context maps the cart icon asset; grid areas assign the brand, navigation, and controls to stable mobile positions.
+- **TODO:** Review the mobile header and cart icon at phone width in both themes.
+
+## 2026-12-24 — Detail page and cart controls
+
+- **Did:** Matched the detail page to the product card visual system while keeping its image-left and information-right order; added purchase/quantity control, styled the catalog link like the buttons, aligned cart item price with removal, replaced removal text with the supplied trash icon, and set CartPanel padding to 10px.
+- **Options considered:** Followed the requested enlarged-card layout and current element order; kept the trash mark as a separate SVG asset with CSS theme coloring.
+- **Decision & justification:** Apply the supplied structure and control placement so detail, catalog, and cart share the same visual language.
+- **Concepts explained:** Flex layout keeps price and remove control on one bottom row; a mask lets the external SVG icon take its color from theme CSS.
+- **TODO:** Review detail and cart layouts at desktop and mobile widths.
+
+## 2026-12-24 — Show cart removal icon
+
+- **Did:** Made the masked SVG span a block element so its width and height render.
+- **Options considered:** Keep the SVG mask or use a direct image; inspected the button markup and found the masked span was still inline.
+- **Decision & justification:** Keep the theme-colored mask and give it a box so the icon can appear.
+- **Concepts explained:** Inline spans ignore explicit width and height; block or inline-block elements honor them.
+- **TODO:** Review icon visibility in both themes.
+
+## 2026-12-24 — Current-color removal icon
+
+- **Did:** Replaced the CSS-masked removal mark with a shared inline SVG component whose path uses `currentColor`.
+- **Options considered:** Keep the mask or render the SVG inline; considered whether the icon should inherit the button's theme color directly.
+- **Decision & justification:** Use `currentColor` so the icon follows the remove button color without a mask.
+- **Concepts explained:** Inline SVG paths inherit the computed text color through `currentColor`.
+- **TODO:** Review removal icon color in both themes.
+
+## 2026-12-24 — SVG asset for removal icon
+
+- **Did:** Replaced the React SVG component with a plain SVG symbol asset and referenced it through `<use>`; set the host SVG `color` in CSS.
+- **Options considered:** Keep the SVG in a TSX component or store it as a plain asset and use an external SVG symbol; considered keeping the icon color controlled by CSS `currentColor`.
+- **Decision & justification:** Use a plain SVG asset so the icon markup lives in the assets folder and the CSS supplies its color.
+- **Concepts explained:** The host SVG element provides inherited `currentColor` to the referenced symbol.
+- **TODO:** Review the removal icon in both themes.
+
+## 2026-12-24 — Emit removal SVG as a file
+
+- **Did:** Forced Vite to emit `remove-item.svg` as a separate asset instead of inlining it as a data URL.
+- **Options considered:** Keep Vite's inline URL or opt out of inlining; inspected the asset size and external `<use>` reference.
+- **Decision & justification:** Keep the icon as an external SVG file so the `<use>` fragment can resolve its symbol.
+- **Concepts explained:** Vite inlines small assets by default; external SVG symbol references need a file URL with a fragment.
+- **TODO:** Verify the trash icon is visible in both themes.
+
+## 2026-12-24 — Global color transitions
+
+- **Did:** Added shared color, surface, border, shadow, and SVG fill/stroke transitions at 300ms ease and aligned existing component transitions.
+- **Options considered:** Set a shared transition baseline and preserve explicit motion effects, or tune each component separately; considered consistent theme switching across the app.
+- **Decision & justification:** Apply a uniform 300ms ease color transition throughout the app as requested.
+- **Concepts explained:** Component-level `transition` declarations replace the global shorthand, so existing declarations need the color properties added explicitly.
+- **TODO:** Review theme changes across components.
+
+## 2026-12-24 — Theme loading animations
+
+- **Did:** Added an animated Atomic Reactor for light mode and staggered Pip-Boy segments with a blinking cursor for dark mode; RootLayout now renders either the loading indicator or the route outlet.
+- **Options considered:** Used the supplied orbit visual and motion descriptions; compared spinner-style light motion with sequential terminal segments in dark mode. Included a reduced-motion fallback.
+- **Decision & justification:** Follow the requested theme-specific loading copy and animations, and keep route content hidden while navigation is loading.
+- **Concepts explained:** `useNavigation().state` reports router loading activity; CSS theme selectors choose visual motion while context getters provide the text.
+- **TODO:** Review both loading states and reduced-motion behavior.
+
+## 2026-12-24 — Theme completion and Features 1–5 review
+
+- **Did:** Recorded the student's confirmation that both themes match the expected design. Audited Task 3 Features 1–5: Feature 1 setup is present but formatting check fails; Feature 2 Zustand integration is present; Features 3–4 product/cart interactions and shared cart summary are implemented; Feature 5 theme Context and app-wide switch are implemented and visually reviewed by the student.
+- **Options considered:** Compared the task requirements with the current project configuration, store, shared layout, theme provider, and available checks.
+- **Decision & justification:** Mark the visual theme review complete based on the student's confirmation; report implementation readiness separately from format and test results.
+- **Concepts explained:** Typecheck, lint, and production build passing do not replace formatting or behavior-test checks.
+- **TODO:** Resolve Oxfmt findings in `src/app/App.tsx`, `src/features/theme/index.ts`, `src/features/theme/useTheme.ts`, `src/shared/index.ts`, and `src/shared/styles/index.ts`. Fix the App smoke test's missing `window.matchMedia` setup and its stale Mini-shop heading expectation. The Catalog `NavLink` remains in the shared header and is hidden on its active catalog route by `a.active { display: none; }` in `src/shared/styles/globals.css`.

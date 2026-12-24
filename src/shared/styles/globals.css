@@ -2,6 +2,18 @@
   align-self: self-end;
 }
 
+*,
+*::before,
+*::after {
+  transition:
+    color 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    fill 300ms ease,
+    stroke 300ms ease;
+}
+
 main {
   display: flex;
   width: 100%;
@@ -10,5 +22,5 @@ main {
 }
 
 a.active {
-  opacity: 0;
+  display: none;
 }

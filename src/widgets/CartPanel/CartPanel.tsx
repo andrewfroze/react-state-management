@@ -9,7 +9,17 @@ export const CartPanel = () => {
 
   return (
     <div className={styles.cartPanel}>
-      <h2>Shopping Cart</h2>
+      <div className={styles.panelHeader}>
+        <h2>Shopping Cart</h2>
+        <button
+          className={styles.closeButton}
+          onClick={() => useCartStore.getState().toggleCartOpen()}
+          aria-label="Close cart"
+          type="button"
+        >
+          ✕
+        </button>
+      </div>
       {items.length === 0 ? (
         <EmptyCartMessage />
       ) : (
@@ -20,17 +30,14 @@ export const CartPanel = () => {
             ))}
           </ul>
           <div className={styles.totalPrice}>
-            Total Price: ${calculateCartTotal(items).toFixed(2)}
+            <span>Total Price</span>
+            <strong>${calculateCartTotal(items).toFixed(2)}</strong>
           </div>
-          <button onClick={clearCart}>Clear Cart</button>
+          <button className={styles.clearCartButton} onClick={clearCart}>
+            Clear Cart
+          </button>
         </>
       )}
-      <button
-        className={styles.closeButton}
-        onClick={() => useCartStore.getState().toggleCartOpen()}
-      >
-        ✖
-      </button>
     </div>
   );
 };

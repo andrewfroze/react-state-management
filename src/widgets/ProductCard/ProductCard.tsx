@@ -4,6 +4,7 @@ import styles from './ProductCard.module.css';
 import { useCartStore } from '@/stores';
 import { QuantityCounter } from '@/shared/ui/QuantityCounter/QuantityCounter.tsx';
 import { Link } from 'react-router-dom';
+import { useTheme } from '@/features/theme';
 
 interface ProductCardProps {
   product: Product;
@@ -11,29 +12,40 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product, addToCart }: ProductCardProps) => {
+  const { getThemeText } = useTheme();
   const cartItem = useCartStore((state) =>
     state.items.find((item) => item.product.id === product.id),
   );
 
   return (
     <article className={styles.productCard}>
-      <img src={product.image} alt={product.title} />
-      <h2>
+      <div className={styles.productRecord}>
+        <div className={styles.productImageFrame}>
+          <img src={product.image} alt={product.title} />
+        </div>
+        <p className={styles.productCode}>
+          {getThemeText('productIdPrefix')} #{String(product.id).padStart(3, '0')}
+        </p>
         <Link className={styles.productLink} to={`/product/${product.id}`}>
           {product.title}
         </Link>
-      </h2>
-      <h3>${product.price}</h3>
-      <div className={styles.cartControls}>
-        {cartItem ? (
-          <QuantityCounter item={cartItem} disableDecrease={false} />
-        ) : (
-          <button className={styles.addToCartButton} onClick={addToCart}>
-            Add to cart
-          </button>
-        )}
+        <div className={styles.purchaseRow}>
+          <p className={styles.price}>${product.price.toFixed(2)}</p>
+          <div className={styles.cartControls}>
+            {cartItem ? (
+              <QuantityCounter item={cartItem} disableDecrease={false} />
+            ) : (
+              <button className={styles.addToCartButton} onClick={addToCart}>
+                {getThemeText('purchaseLabel')}
+              </button>
+            )}
+          </div>
+        </div>
       </div>
-      <RatingSection rating={product.rating} />
+      <footer className={styles.cardFooter}>
+        <RatingSection rating={product.rating} className={styles.rating} />
+        <span className={styles.productStatus}>{getThemeText('productStatus')}</span>
+      </footer>
     </article>
   );
 };

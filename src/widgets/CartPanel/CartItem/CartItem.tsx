@@ -3,6 +3,7 @@ import styles from './CartItem.module.css';
 import { calculateItemTotal } from '@/utils/calculateCartUtil.ts';
 import { QuantityCounter } from '@/shared/ui/QuantityCounter/QuantityCounter.tsx';
 import { useShallow } from 'zustand/react/shallow';
+import removeItemIcon from '@/shared/assets/remove-item.svg?no-inline';
 
 interface CartItemProps {
   item: CartItemType;
@@ -18,10 +19,23 @@ export const CartItem = ({ item }: CartItemProps) => {
   return (
     <li className={styles.cartItem}>
       <img src={item.product.image} alt={item.product.title} className={styles.productImage} />
-      <span>{item.product.title}</span>
+      <span className={styles.productTitle} title={item.product.title}>
+        {item.product.title}
+      </span>
       <QuantityCounter item={item} />
-      <span>${calculateItemTotal(item)}</span>
-      <button onClick={() => removeItem(item.product.id)}>Remove</button>
+      <div className={styles.cartItemFooter}>
+        <span className={styles.itemTotal}>${calculateItemTotal(item)}</span>
+        <button
+          className={styles.removeButton}
+          onClick={() => removeItem(item.product.id)}
+          aria-label={`Remove ${item.product.title} from cart`}
+          type="button"
+        >
+          <svg className={styles.removeIcon} viewBox="0 0 24 24" aria-hidden="true">
+            <use href={`${removeItemIcon}#remove-item`} />
+          </svg>
+        </button>
+      </div>
     </li>
   );
 };
