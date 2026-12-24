@@ -47,3 +47,11 @@
 - **Decision & justification:** The product information page was added; no separate rationale was provided.
 - **Concepts explained:** The page reads its product data with React Router's `useLoaderData`.
 - **TODO:** None.
+
+## 2026-12-24 — Cart state and layout
+
+- **Did:** Added a Zustand cart store with item, quantity, and panel visibility actions, plus a cart panel displaying its items and total.
+- **Options considered:** Redux Toolkit or Zustand; the student's comparison was not discussed in this session.
+- **Decision & justification:** Chose Zustand because it is simpler to implement and does not require wrapping the app in a provider, making it better for a small application. The Task 4 pairing has not yet been compared.
+- **Concepts explained:** None in this step.
+- **TODO:** Consider the Task 4 query-library pairing; implement cart persistence across reloads.

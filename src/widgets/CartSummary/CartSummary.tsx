@@ -1,3 +1,13 @@
+import { CartPanel } from '@/widgets/CartPanel/CartPanel.tsx';
+import { useCartStore } from '@/stores/cartStore.ts';
+
 export const CartSummary = () => {
-  return <h2>Cart Summary</h2>;
+  const { items, cartOpen, toggleCartOpen } = useCartStore();
+
+  return (
+    <>
+      <button onClick={toggleCartOpen}>Cart ({items.length})</button>
+      {cartOpen && <CartPanel />}
+    </>
+  );
 };
