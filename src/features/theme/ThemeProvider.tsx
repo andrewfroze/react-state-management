@@ -13,11 +13,18 @@ const STORAGE_KEY = 'mini-shop-theme';
 
 interface ThemeProviderProps {
   children: ReactNode;
+  initialTheme?: Theme;
 }
 
 const getPreferredTheme = (): Theme => {
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  return prefersDark ? 'dark' : 'light';
+  if (
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-color-scheme: dark)').matches
+  ) {
+    return 'dark';
+  }
+
+  return 'light';
 };
 
 const getInitialTheme = (): Theme => {
@@ -26,10 +33,10 @@ const getInitialTheme = (): Theme => {
   return storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : getPreferredTheme();
 };
 
-export const ThemeProvider = ({ children }: ThemeProviderProps) => {
+export const ThemeProvider = ({ children, initialTheme }: ThemeProviderProps) => {
   const [theme, setTheme] = useLocalStorage(
     STORAGE_KEY,
-    getInitialTheme(),
+    initialTheme ?? getInitialTheme(),
     (value): value is Theme => value === 'light' || value === 'dark',
   );
 

@@ -1,7 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import RootLayout from '@/app/router/RootLayout';
 import { CatalogPage, NotFoundPage, ProductDetailsPage, ErrorPage } from '@/pages';
-import { LoadingIndicator } from '@/shared';
 import { productsLoader } from './loaders/productsLoader/productsLoader';
 import { productDetailsLoader } from './loaders/productDetailsLoader/productDetailsLoader';
 
@@ -9,7 +8,7 @@ const router = createBrowserRouter(
   [
     {
       element: <RootLayout />,
-      HydrateFallback: () => <LoadingIndicator isLoading={true} />,
+      HydrateFallback: () => <RootLayout isLoading={true} />,
       errorElement: <ErrorPage />,
       children: [
         {

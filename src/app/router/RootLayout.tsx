@@ -2,9 +2,13 @@ import { Outlet, useNavigation } from 'react-router-dom';
 import { LoadingIndicator } from '@/shared';
 import { Header } from '@/widgets';
 
-const RootLayout = () => {
+interface RootLayoutProps {
+  isLoading?: boolean;
+}
+
+const RootLayout = ({ isLoading }: RootLayoutProps) => {
   const navigation = useNavigation();
-  const isLoading = navigation.state !== 'idle';
+  isLoading = isLoading ?? navigation.state !== 'idle';
 
   return (
     <>
