@@ -14,11 +14,13 @@ const router = createBrowserRouter(
         {
           path: '/',
           loader: productsLoader,
+          errorElement: <ErrorPage />,
           element: <CatalogPage />,
         },
         {
           path: '/product/:productId',
           loader: productDetailsLoader,
+          errorElement: <ErrorPage />,
           element: <ProductDetailsPage />,
         },
         {

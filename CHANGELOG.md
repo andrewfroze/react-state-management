@@ -370,6 +370,14 @@
 - **Concepts explained:** `RootLayout`'s navigation state covers route transitions, while `HydrateFallback` provides UI during initial route loading.
 - **TODO:** None.
 
+## 2026-12-24 — Shared error page widget
+
+- **Did:** Extracted the common illustration, content layout, return link, and card-like surface into `ErrorWidget`; both error pages now pass their own text and image through props.
+- **Options considered:** Extract the full shared presentation into a prop-driven widget or extract only its visual shell and keep content markup in each page; considered duplicate markup and page-specific copy/assets.
+- **Decision & justification:** Use a prop-driven `ErrorWidget` because both pages share the layout but use different text and illustrations, which the student has adjusted.
+- **Concepts explained:** Shared widget owns common presentation; route pages provide route-specific data.
+- **TODO:** Review both error pages at desktop and mobile widths.
+
 ## 2026-12-24 — Product card hover effect
 
 - **Did:** Changed the product card hover effect so the image enlarges and lifts slightly.

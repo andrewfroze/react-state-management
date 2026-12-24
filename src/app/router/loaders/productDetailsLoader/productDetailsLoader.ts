@@ -9,7 +9,7 @@ export const productDetailsLoader = async ({ params }: LoaderFunctionArgs): Prom
 
   const id = Number(productId);
 
-  if (Number.isInteger(id) && id < 1) {
+  if (!Number.isInteger(id) || id < 1) {
     throw new Error('Invalid product ID provided');
   }
 
