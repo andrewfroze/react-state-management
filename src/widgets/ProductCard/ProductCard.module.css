@@ -28,6 +28,17 @@
   &:hover {
     box-shadow: var(--card-hover-shadow);
     transform: translateY(-4px);
+
+    & .productImage {
+      scale: 1.5;
+      transform: translateY(-10px);
+    }
+  }
+
+  .productImage {
+    transition:
+      scale 300ms ease,
+      transform 300ms ease;
   }
 
   .productLink::after {

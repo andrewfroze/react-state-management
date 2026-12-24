@@ -369,3 +369,11 @@
 - **Decision & justification:** Use the same neutral loader for the initial fallback because it was planned for use everywhere.
 - **Concepts explained:** `RootLayout`'s navigation state covers route transitions, while `HydrateFallback` provides UI during initial route loading.
 - **TODO:** None.
+
+## 2026-12-24 — Product card hover effect
+
+- **Did:** Changed the product card hover effect so the image enlarges and lifts slightly.
+- **Options considered:** Keep the image static or animate it on hover; considered how the product image should relate visually to the card surface.
+- **Decision & justification:** Enlarge and lift the image to create the effect that it comes out of the card.
+- **Concepts explained:** None.
+- **TODO:** None.

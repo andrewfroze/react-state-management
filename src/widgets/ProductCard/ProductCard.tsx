@@ -21,7 +21,7 @@ export const ProductCard = ({ product, addToCart }: ProductCardProps) => {
     <article className={`${styles.productCard} weathered-surface`}>
       <div className={styles.productRecord}>
         <div className={styles.productImageFrame}>
-          <img src={product.image} alt={product.title} />
+          <img className={styles.productImage} src={product.image} alt={product.title} />
         </div>
         <p className={styles.productCode}>
           {getThemeText('productIdPrefix')} #{String(product.id).padStart(3, '0')}
