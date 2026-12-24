@@ -5,7 +5,9 @@ import { CartItem } from '@/widgets/CartPanel/CartItem';
 import { calculateCartTotal } from '@/utils/calculateCartUtil';
 
 export const CartPanel = () => {
-  const { items, clearCart } = useCartStore();
+  const clearCart = useCartStore((state) => state.clearCart);
+
+  const items = useCartStore((state) => state.items);
 
   return (
     <div className={`${styles.cartPanel} weathered-surface`}>
