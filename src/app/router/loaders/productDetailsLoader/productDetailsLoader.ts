@@ -1,5 +1,5 @@
 import { type Product, productsAPI } from '@/shared';
-import type { LoaderFunctionArgs } from 'react-router';
+import type { LoaderFunctionArgs } from 'react-router-dom';
 
 export const productDetailsLoader = async ({ params }: LoaderFunctionArgs): Promise<Product> => {
   const { productId } = params;
