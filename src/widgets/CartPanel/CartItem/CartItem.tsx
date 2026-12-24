@@ -2,15 +2,18 @@ import { type CartItem as CartItemType, useCartStore } from '@/stores/cartStore.
 import styles from './CartItem.module.css';
 import { calculateItemTotal } from '@/utils/calculateCartUtil.ts';
 import { QuantityCounter } from '@/shared/ui/QuantityCounter/QuantityCounter.tsx';
+import { useShallow } from 'zustand/react/shallow';
 
 interface CartItemProps {
   item: CartItemType;
 }
 
 export const CartItem = ({ item }: CartItemProps) => {
-  const { removeItem } = useCartStore((state) => ({
-    removeItem: state.removeItem,
-  }));
+  const { removeItem } = useCartStore(
+    useShallow((state) => ({
+      removeItem: state.removeItem,
+    })),
+  );
 
   return (
     <li className={styles.cartItem}>

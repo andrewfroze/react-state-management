@@ -1,6 +1,7 @@
 import { type CartItem, useCartStore } from '@/stores';
 
 import styles from './QuantityCounter.module.css';
+import { useShallow } from 'zustand/react/shallow';
 
 interface QuantityCounterProps {
   item: CartItem;
@@ -8,10 +9,12 @@ interface QuantityCounterProps {
 }
 
 export const QuantityCounter = ({ item, disableDecrease = true }: QuantityCounterProps) => {
-  const { decreaseItemQuantity, addItem } = useCartStore((state) => ({
-    decreaseItemQuantity: state.decreaseItemQuantity,
-    addItem: state.addItem,
-  }));
+  const { decreaseItemQuantity, addItem } = useCartStore(
+    useShallow((state) => ({
+      decreaseItemQuantity: state.decreaseItemQuantity,
+      addItem: state.addItem,
+    })),
+  );
 
   return (
     <div className={styles.quantityCounter}>
