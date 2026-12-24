@@ -345,3 +345,19 @@
 - **Decision & justification:** The student confirmed that everything looks good.
 - **Concepts explained:** None.
 - **TODO:** None.
+
+## 2026-12-24 — Feature 6 rationale location
+
+- **Did:** Added the context-versus-store rationale to the English README.
+- **Options considered:** Add it to `README.md` or keep it among the chronological notes in `CHANGELOG.md`; considered reviewer visibility and readability.
+- **Decision & justification:** Use `README.md` so the explanation is easy to find and does not get lost among log entries.
+- **Concepts explained:** Context consumers update when the provided value changes; Zustand selectors let components subscribe to selected state.
+- **TODO:** None.
+
+## 2026-12-24 — Features 1–6 readiness check
+
+- **Did:** Rechecked Task 3 Features 1–6 and the project commands. The implementation for all six features is present; Features 1–5 were reviewed against setup, store/cart, shared summary, and theme requirements; Feature 6 rationale is in the English README.
+- **Options considered:** Compared the current implementation with `docs/TASK.md` and ran typecheck, lint, format, unit tests, build, and harness verification.
+- **Decision & justification:** Mark Features 1–6 implemented, with the unit smoke test still blocking a clean test result.
+- **Concepts explained:** A feature can be implemented while its current test harness still fails before reaching the assertion.
+- **TODO:** Fix the unit smoke test setup for `window.matchMedia` and update the stale `Mini-shop` heading expectation; the Playwright smoke spec also still expects `Mini-shop` and needs a later update.
