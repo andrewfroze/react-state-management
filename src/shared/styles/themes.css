@@ -5,6 +5,29 @@
   --color-background: #f3ebd8;
   --background-spot-one: rgb(168 154 127 / 10%);
   --background-spot-two: rgb(214 106 54 / 8%);
+  --background-noise: url('../assets/noise.svg');
+  --surface-noise: url('../assets/surface-noise.svg');
+  --texture-opacity: 0.22;
+  --texture-blend: multiply;
+  --surface-wear-opacity: 0.07;
+  --surface-wear-blend: multiply;
+  --surface-wear-pattern:
+    repeating-linear-gradient(
+      106deg,
+      transparent 0 34px,
+      rgb(130 100 60 / 8%) 35px 36px,
+      transparent 37px 70px
+    ),
+    radial-gradient(circle at 14% 24%, rgb(130 100 60 / 10%) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 68%, rgb(130 100 60 / 8%) 0 1px, transparent 2px);
+  --worn-border-color: #a89a7f;
+  --worn-border-opacity: 0.34;
+  --worn-border-mask: repeating-linear-gradient(
+    95deg,
+    #000 0 12px,
+    transparent 13px 15px,
+    #000 16px 45px
+  );
   --color-surface: #fff9eb;
   --color-surface-muted: #e8dfc9;
   --color-text: #263746;
@@ -41,6 +64,29 @@
   --color-background: #050805;
   --background-spot-one: rgb(56 124 59 / 10%);
   --background-spot-two: rgb(130 255 104 / 7%);
+  --background-noise: url('../assets/noise.svg');
+  --surface-noise: url('../assets/surface-noise.svg');
+  --texture-opacity: 0.14;
+  --texture-blend: screen;
+  --surface-wear-opacity: 0.045;
+  --surface-wear-blend: screen;
+  --surface-wear-pattern:
+    repeating-linear-gradient(
+      118deg,
+      transparent 0 42px,
+      rgb(130 255 104 / 6%) 43px 44px,
+      transparent 45px 88px
+    ),
+    radial-gradient(circle at 18% 74%, rgb(130 255 104 / 7%) 0 1px, transparent 2px),
+    radial-gradient(circle at 77% 19%, rgb(130 255 104 / 5%) 0 1px, transparent 2px);
+  --worn-border-color: #63d75b;
+  --worn-border-opacity: 0.28;
+  --worn-border-mask: repeating-linear-gradient(
+    103deg,
+    #000 0 15px,
+    transparent 16px 18px,
+    #000 19px 52px
+  );
   --color-surface: #101c12;
   --color-surface-muted: #172b19;
   --color-text: #a6e99c;
@@ -72,6 +118,8 @@
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   background-color: var(--color-background);
   background-image:
@@ -82,4 +130,22 @@ body {
   transition:
     background-color 300ms ease,
     color 300ms ease;
+}
+
+body::before {
+  position: fixed;
+  z-index: 0;
+  background-image: var(--background-noise);
+  background-repeat: repeat;
+  background-size: 260px 260px;
+  content: '';
+  inset: 0;
+  mix-blend-mode: var(--texture-blend);
+  opacity: var(--texture-opacity);
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
 }

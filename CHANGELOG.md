@@ -305,3 +305,43 @@
 - **Decision & justification:** Mark the visual theme review complete based on the student's confirmation; report implementation readiness separately from format and test results.
 - **Concepts explained:** Typecheck, lint, and production build passing do not replace formatting or behavior-test checks.
 - **TODO:** Resolve Oxfmt findings in `src/app/App.tsx`, `src/features/theme/index.ts`, `src/features/theme/useTheme.ts`, `src/shared/index.ts`, and `src/shared/styles/index.ts`. Fix the App smoke test's missing `window.matchMedia` setup and its stale Mini-shop heading expectation. The Catalog `NavLink` remains in the shared header and is hidden on its active catalog route by `a.active { display: none; }` in `src/shared/styles/globals.css`.
+
+## 2026-12-24 — Full texture treatment
+
+- **Did:** Chose to preview all three texture layers together: background grain and fading, worn frame edges, and light surface scratches/dust.
+- **Options considered:** Start with background only, add textures to surfaces, or include worn borders too; weighed the complete visual impression against text and control legibility. Use the supplied SVG `feTurbulence` technique for grain rather than raster textures.
+- **Decision & justification:** Apply all layers at once “to understand the overall picture and decide whether it is worth adding.”
+- **Concepts explained:** The SVG noise asset generates texture; theme variables control blend modes and opacity, while masked pseudo-elements add edge wear.
+- **TODO:** Review the full texture treatment in both themes and decide whether to keep it.
+
+## 2026-12-24 — Applying texture layers
+
+- **Did:** Added a tiled `feTurbulence` noise SVG, theme-specific background grain and blend modes, subtle surface wear on cards/details/cart surfaces, and masked worn borders.
+- **Options considered:** Applied the previously chosen full treatment with separate theme variables for paper fading and terminal phosphor wear.
+- **Decision & justification:** Kept texture opacity and blend values centralized in `themes.css` so the two material styles can be tuned independently.
+- **Concepts explained:** `background-blend-mode` layers grain over a surface; a masked pseudo-element creates gaps in frame lines without hiding content or intercepting pointer events.
+- **TODO:** Review both themes visually and decide whether the texture intensity is worth keeping.
+
+## 2026-12-24 — Texture intensity adjustment
+
+- **Did:** Made the background grain coarser and more visible; reduced scratch, surface-noise, and worn-border contrast on cards and other surfaces.
+- **Options considered:** Increase overall texture or tune background and surfaces independently; weighed visible background grain against card readability.
+- **Decision & justification:** Use separate coarse background noise and fine low-opacity surface noise based on the student's feedback.
+- **Concepts explained:** Separate SVG noise assets let background scale and card intensity change independently.
+- **TODO:** Review the adjusted texture balance in both themes.
+
+## 2026-12-24 — Cart panel surface and quantity alignment
+
+- **Did:** Matched the cart panel's base background to the header surface and centered quantity controls inside each cart item.
+- **Options considered:** Keep the textured cart panel background or use the header's plain surface; considered visual consistency. Centered the controls within their own full-width row.
+- **Decision & justification:** Match the panel base to the header and center quantities as requested.
+- **Concepts explained:** The quantity wrapper provides a full-width alignment area without changing the shared counter component.
+- **TODO:** Review the cart panel in both themes.
+
+## 2026-12-24 — Texture review confirmation
+
+- **Did:** Recorded the student's visual review of the theme textures and cart panel.
+- **Options considered:** None; this records the student's review of the implemented palette, texture intensity, and cart layout.
+- **Decision & justification:** The student confirmed that everything looks good.
+- **Concepts explained:** None.
+- **TODO:** None.

@@ -8,10 +8,16 @@
   justify-content: center;
   gap: 24px;
   margin: 36px auto;
-  border: 1px solid var(--card-border);
+  border: 1px solid transparent;
   border-radius: 16px;
   padding: 24px;
   background: var(--card-surface);
+  background-image: var(--surface-wear-pattern), var(--surface-noise);
+  background-repeat: repeat;
+  background-size:
+    auto,
+    180px 180px;
+  background-blend-mode: var(--surface-wear-blend);
   color: var(--color-text);
   box-shadow: var(--card-shadow);
 }
@@ -26,6 +32,12 @@
   border-radius: 12px;
   padding: 20px;
   background: var(--card-media-surface);
+  background-image: var(--surface-wear-pattern), var(--surface-noise);
+  background-repeat: repeat;
+  background-size:
+    auto,
+    180px 180px;
+  background-blend-mode: var(--surface-wear-blend);
 }
 
 .productImage {

@@ -8,7 +8,7 @@ export const CartPanel = () => {
   const { items, clearCart } = useCartStore();
 
   return (
-    <div className={styles.cartPanel}>
+    <div className={`${styles.cartPanel} weathered-surface`}>
       <div className={styles.panelHeader}>
         <h2>Shopping Cart</h2>
         <button

@@ -4,10 +4,16 @@
   align-items: flex-start;
   gap: 8px;
   min-width: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
   border-radius: 8px;
   padding: 12px;
   background: var(--color-surface);
+  background-image: var(--surface-wear-pattern), var(--surface-noise);
+  background-repeat: repeat;
+  background-size:
+    auto,
+    180px 180px;
+  background-blend-mode: var(--surface-wear-blend);
   color: var(--color-text);
 
   img {
@@ -32,6 +38,12 @@
 .itemTotal {
   color: var(--color-primary);
   font-weight: 700;
+}
+
+.quantityControls {
+  display: flex;
+  width: 100%;
+  justify-content: center;
 }
 
 .cartItemFooter {

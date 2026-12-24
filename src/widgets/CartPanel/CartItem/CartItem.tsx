@@ -17,12 +17,14 @@ export const CartItem = ({ item }: CartItemProps) => {
   );
 
   return (
-    <li className={styles.cartItem}>
+    <li className={`${styles.cartItem} weathered-surface`}>
       <img src={item.product.image} alt={item.product.title} className={styles.productImage} />
       <span className={styles.productTitle} title={item.product.title}>
         {item.product.title}
       </span>
-      <QuantityCounter item={item} />
+      <div className={styles.quantityControls}>
+        <QuantityCounter item={item} />
+      </div>
       <div className={styles.cartItemFooter}>
         <span className={styles.itemTotal}>${calculateItemTotal(item)}</span>
         <button

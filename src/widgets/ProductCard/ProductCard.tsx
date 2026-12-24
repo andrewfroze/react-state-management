@@ -18,7 +18,7 @@ export const ProductCard = ({ product, addToCart }: ProductCardProps) => {
   );
 
   return (
-    <article className={styles.productCard}>
+    <article className={`${styles.productCard} weathered-surface`}>
       <div className={styles.productRecord}>
         <div className={styles.productImageFrame}>
           <img src={product.image} alt={product.title} />

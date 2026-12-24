@@ -15,7 +15,7 @@ export const ProductDetailsPage = () => {
   const addItem = useCartStore((state) => state.addItem);
 
   return (
-    <article className={styles.productDetailsContainer}>
+    <article className={`${styles.productDetailsContainer} weathered-surface`}>
       <div className={styles.productImageFrame}>
         <img className={styles.productImage} src={product.image} alt={product.title} />
       </div>
