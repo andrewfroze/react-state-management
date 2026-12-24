@@ -55,3 +55,19 @@
 - **Decision & justification:** Chose Zustand because it is simpler to implement and does not require wrapping the app in a provider, making it better for a small application. The Task 4 pairing has not yet been compared.
 - **Concepts explained:** None in this step.
 - **TODO:** Consider the Task 4 query-library pairing; implement cart persistence across reloads.
+
+## 2026-12-24 — Product card navigation
+
+- **Did:** Changed the card to an article with separate image and title buttons for product navigation; removed the unnecessary cart-click propagation handler.
+- **Options considered:** A product link separate from cart controls or another separate interactive area; compared keyboard accessibility and click behavior.
+- **Decision & justification:** Use an article with navigation on the image and title, “to avoid mixing card click events with clicks on buttons inside it.”
+- **Concepts explained:** Stopping event propagation alone does not make nested buttons valid HTML.
+- **TODO:** Address selective store subscriptions.
+
+## 2026-12-24 — Full-card product link
+
+- **Did:** Replaced the card navigation handler with a stretched product link, keeping cart controls above it and showing focus around the card.
+- **Options considered:** A stretched link or manually handling clicks and keyboard interaction on the card container; considered keyboard accessibility, link semantics, and nested controls.
+- **Decision & justification:** Chose the stretched link because it also removes the need to pass an `onClick` handler for navigation.
+- **Concepts explained:** Cart controls remain separate interactive elements from the navigation link.
+- **TODO:** Address selective store subscriptions.

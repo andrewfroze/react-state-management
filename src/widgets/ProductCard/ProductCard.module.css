@@ -8,7 +8,6 @@
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   background-color: #ffffff;
-  cursor: pointer;
   transition:
     box-shadow 0.3s ease,
     transform 0.3s ease;
@@ -30,5 +29,27 @@
       transform: scale(1.2) translateY(-20px);
       filter: drop-shadow(0 5px 5px rgb(0 0 0 / 50%));
     }
+  }
+
+  .productLink::after {
+    position: absolute;
+    z-index: 1;
+    border-radius: inherit;
+    content: '';
+    inset: 0;
+  }
+
+  .productLink:focus-visible {
+    outline: none;
+  }
+
+  .productLink:focus-visible::after {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  .cartControls {
+    position: relative;
+    z-index: 2;
   }
 }

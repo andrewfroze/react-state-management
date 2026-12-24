@@ -8,7 +8,7 @@ interface CartItemProps {
 }
 
 export const CartItem = ({ item }: CartItemProps) => {
-  const cartStore = useCartStore();
+  const { removeItem } = useCartStore();
 
   return (
     <li className={styles.cartItem}>
@@ -16,13 +16,7 @@ export const CartItem = ({ item }: CartItemProps) => {
       <span>{item.product.title}</span>
       <QuantityCounter item={item} />
       <span>${calculateItemTotal(item)}</span>
-      <button
-        onClick={() => {
-          cartStore.removeItem(item.product.id);
-        }}
-      >
-        Remove
-      </button>
+      <button onClick={() => removeItem(item.product.id)}>Remove</button>
     </li>
   );
 };
