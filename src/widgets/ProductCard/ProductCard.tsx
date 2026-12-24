@@ -1,7 +1,7 @@
 import { type Product, RatingSection } from '@/shared';
 
 import styles from './ProductCard.module.css';
-import { useCartStore } from '@/stores';
+import { useCartStore } from '@/features/stores';
 import { QuantityCounter } from '@/shared/ui/QuantityCounter/QuantityCounter.tsx';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@/features/theme';

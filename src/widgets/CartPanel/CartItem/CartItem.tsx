@@ -1,4 +1,4 @@
-import { type CartItem as CartItemType, useCartStore } from '@/stores/cartStore.ts';
+import { type CartItem as CartItemType, useCartStore } from '@/features/stores/cartStore.ts';
 import styles from './CartItem.module.css';
 import { calculateItemTotal } from '@/utils/calculateCartUtil.ts';
 import { QuantityCounter } from '@/shared/ui/QuantityCounter/QuantityCounter.tsx';

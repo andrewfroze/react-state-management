@@ -1,4 +1,4 @@
-import { type CartItem, useCartStore } from '@/stores';
+import { type CartItem, useCartStore } from '@/features/stores';
 
 import styles from './QuantityCounter.module.css';
 import { useShallow } from 'zustand/react/shallow';

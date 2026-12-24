@@ -2,7 +2,7 @@ import type { Product } from '@/shared';
 import { ProductCard } from '@/widgets';
 
 import styles from './CatalogCards.module.css';
-import { useCartStore } from '@/stores/cartStore.ts';
+import { useCartStore } from '@/features/stores/cartStore.ts';
 
 interface CatalogProps {
   products: Product[];

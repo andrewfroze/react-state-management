@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, type ReactNode } from 'react';
 import {
   ThemeContext,
   themeAssets,
@@ -7,6 +7,7 @@ import {
   type ThemeAssetKey,
   type ThemeTextKey,
 } from './ThemeContext';
+import useLocalStorage from '@/features/hooks/useLocalStorage.ts';
 
 const STORAGE_KEY = 'mini-shop-theme';
 
@@ -26,11 +27,11 @@ const getInitialTheme = (): Theme => {
 };
 
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, theme);
-  }, [theme]);
+  const [theme, setTheme] = useLocalStorage(
+    STORAGE_KEY,
+    getInitialTheme(),
+    (value): value is Theme => value === 'light' || value === 'dark',
+  );
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -38,7 +39,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
 
   const toggleTheme = useCallback(() => {
     setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
-  }, []);
+  }, [setTheme]);
 
   const getThemeText = useCallback((key: ThemeTextKey) => themeText[theme][key], [theme]);
   const getThemeAsset = useCallback((key: ThemeAssetKey) => themeAssets[theme][key], [theme]);

@@ -1,4 +1,4 @@
-import { useCartStore } from '@/stores/cartStore';
+import { useCartStore } from '@/features/stores/cartStore';
 import styles from './CartPanel.module.css';
 import { EmptyCartMessage } from '@/widgets/CartPanel/EmptyCartMessage';
 import { CartItem } from '@/widgets/CartPanel/CartItem';

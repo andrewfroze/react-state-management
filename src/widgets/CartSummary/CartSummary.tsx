@@ -1,5 +1,5 @@
 import { CartPanel } from '@/widgets/CartPanel/CartPanel.tsx';
-import { useCartStore } from '@/stores/cartStore.ts';
+import { useCartStore } from '@/features/stores/cartStore.ts';
 import { calculateCartItemCount } from '@/utils/calculateCartUtil.ts';
 import { useShallow } from 'zustand/react/shallow';
 import styles from './CartSummary.module.css';

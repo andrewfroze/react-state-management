@@ -1,7 +1,7 @@
 import { useLoaderData } from 'react-router-dom';
 import { type Product, RatingSection } from '@/shared';
 import { QuantityCounter } from '@/shared/ui/QuantityCounter/QuantityCounter';
-import { useCartStore } from '@/stores';
+import { useCartStore } from '@/features/stores';
 import { useTheme } from '@/features/theme';
 
 import styles from './ProductDetailsPage.module.css';
