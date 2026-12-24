@@ -8,7 +8,10 @@ interface QuantityCounterProps {
 }
 
 export const QuantityCounter = ({ item, disableDecrease = true }: QuantityCounterProps) => {
-  const { decreaseItemQuantity, addItem } = useCartStore();
+  const { decreaseItemQuantity, addItem } = useCartStore((state) => ({
+    decreaseItemQuantity: state.decreaseItemQuantity,
+    addItem: state.addItem,
+  }));
 
   return (
     <div className={styles.quantityCounter}>

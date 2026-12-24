@@ -8,7 +8,9 @@ interface CartItemProps {
 }
 
 export const CartItem = ({ item }: CartItemProps) => {
-  const { removeItem } = useCartStore();
+  const { removeItem } = useCartStore((state) => ({
+    removeItem: state.removeItem,
+  }));
 
   return (
     <li className={styles.cartItem}>
