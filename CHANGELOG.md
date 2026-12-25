@@ -473,3 +473,11 @@
 - **Decision & justification:** Mark the required E2E coverage ready because all four required journeys pass headlessly against the built app.
 - **Concepts explained:** Each test uses a fresh Playwright page context, while cart persistence is checked within its navigation journey.
 - **TODO:** None for Feature 9's stated journeys; cart persistence across a full reload is extra coverage beyond the listed E2E requirement.
+
+## 2026-12-24 — GitHub Pages SPA fallback
+
+- **Did:** Updated `.github/workflows/pages.yml` on the `pages-deploy-404` branch to copy the currently published module's `index.html` to the shared root `site/404.html` after each module build is saved.
+- **Options considered:** Keep the existing routing-only fallback or copy the currently published module's index; considered deployment simplicity and the fact that each application is maintained in a separate repository.
+- **Decision & justification:** Copy the currently published module's index because each application is in a separate repository, so the shared fallback matching the latest module is acceptable.
+- **Concepts explained:** GitHub Pages serves the root `404.html` for missing paths; SPA fallback content must boot the app whose client-side route should handle the URL.
+- **TODO:** Merge the Pages workflow PR and validate the deployment.
