@@ -489,3 +489,11 @@
 - **Decision & justification:** Unresolved (not student's call) — the reason for choosing custom messages was not discussed.
 - **Concepts explained:** The current `catch` handles rejected fetch promises; HTTP responses with an error status are not rejected automatically and are not checked via `response.ok` here.
 - **TODO:** None.
+
+## 2026-12-24 — Empty catalog message
+
+- **Did:** Added an empty-catalog state in `CatalogCards` with the heading `No products available` and a message asking the user to check back later.
+- **Options considered:** Show a clear empty state or leave the catalog area without product feedback; considered what the user should see when there are no products.
+- **Decision & justification:** Show a message for the no-products case so the user gets explicit feedback.
+- **Concepts explained:** Empty data is different from a request failure; the current `productsLoader` throws when the product array is empty.
+- **TODO:** Decide whether an empty API response should reach this empty state or continue to be treated as a loader error.
