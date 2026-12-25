@@ -409,3 +409,11 @@
 - **Decision & justification:** Continue adding tests because current coverage is too low.
 - **Concepts explained:** Passing targeted suites does not establish that the project-wide coverage threshold is met.
 - **TODO:** Continue tests for uncovered components and behavior; rerun full coverage and resolve outstanding Oxfmt/Oxlint findings.
+
+## 2026-12-24 — Coverage still below target
+
+- **Did:** Added tests for cart components and split cart store tests into smaller files. Targeted store and cart test suites pass (39 tests), but the student reports overall coverage is still low; no exact percentage was recorded.
+- **Options considered:** Continue adding tests for uncovered behavior or consider Feature 8 complete; considered the required project-wide coverage threshold.
+- **Decision & justification:** Continue adding tests because coverage remains below the target.
+- **Concepts explained:** Passing a targeted test group does not confirm the overall coverage threshold.
+- **TODO:** Keep adding tests, rerun project-wide coverage, and format `CartPanel.test.tsx`.
