@@ -481,3 +481,11 @@
 - **Decision & justification:** Copy the currently published module's index because each application is in a separate repository, so the shared fallback matching the latest module is acceptable.
 - **Concepts explained:** GitHub Pages serves the root `404.html` for missing paths; SPA fallback content must boot the app whose client-side route should handle the URL.
 - **TODO:** Merge the Pages workflow PR and validate the deployment.
+
+## 2026-12-24 — Custom fetch errors
+
+- **Did:** Added custom error messages when `getAllProducts` or `getProductById` fetch promises reject.
+- **Options considered:** Not discussed in this logging request.
+- **Decision & justification:** Unresolved (not student's call) — the reason for choosing custom messages was not discussed.
+- **Concepts explained:** The current `catch` handles rejected fetch promises; HTTP responses with an error status are not rejected automatically and are not checked via `response.ok` here.
+- **TODO:** None.
