@@ -378,6 +378,22 @@
 - **Concepts explained:** Shared widget owns common presentation; route pages provide route-specific data.
 - **TODO:** Review both error pages at desktop and mobile widths.
 
+## 2026-12-24 — Store testing strategy
+
+- **Did:** Defined the first Feature 8 test scope around `useCartStore`: initialization and persistence, `addItem`, `toggleCartOpen`, `removeItem`, `decreaseItemQuantity`, `clearCart`, and storage updates after actions.
+- **Options considered:** Start with the store, component behavior, or ThemeContext; considered which layer provides the core behavior the other UI depends on. Read `docs/README.md` → Vitest / React Testing Library and `docs/state-management.md` → Zustand Testing.
+- **Decision & justification:** Start with the store because it is the core functionality; if it does not work, the rest matters less.
+- **Concepts explained:** Store behavior can be tested in isolation from rendered components; the existing `App.test.tsx` is only a smoke test.
+- **TODO:** Resolve formatting and Oxlint file/function length warnings, then check coverage.
+
+## 2026-12-24 — Cart store tests reviewed
+
+- **Did:** Reviewed the student-authored `cartStore.test-utils.ts`; all 27 tests pass, and the fixture now covers the full `Product` type. The initialization test creates a fresh store after seeding `localStorage`.
+- **Options considered:** Keep the scenarios together or split them into smaller test files/groups; considered Oxlint's file and function length limits and how easy each action group is to review.
+- **Decision & justification:** Unresolved (not student's call) — no choice has been made yet about test file organization.
+- **Concepts explained:** Dynamic import after `vi.resetModules()` allows the persistence middleware to initialize a fresh store from the seeded storage; each test needs reliable setup and cleanup.
+- **TODO:** Format `cartStore.test-utils.ts`, resolve its Oxlint max-lines warnings, and run coverage.
+
 ## 2026-12-24 — Product card hover effect
 
 - **Did:** Changed the product card hover effect so the image enlarges and lifts slightly.
