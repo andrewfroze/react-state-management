@@ -388,11 +388,11 @@
 
 ## 2026-12-24 — Cart store tests reviewed
 
-- **Did:** Reviewed the student-authored `cartStore.test-utils.ts`; all 27 tests pass, and the fixture now covers the full `Product` type. The initialization test creates a fresh store after seeding `localStorage`.
+- **Did:** Reviewed the student-authored `cartStore.test.ts`; all 27 tests pass, and the fixture now covers the full `Product` type. The initialization test creates a fresh store after seeding `localStorage`.
 - **Options considered:** Keep the scenarios together or split them into smaller test files/groups; considered Oxlint's file and function length limits and how easy each action group is to review.
 - **Decision & justification:** Unresolved (not student's call) — no choice has been made yet about test file organization.
 - **Concepts explained:** Dynamic import after `vi.resetModules()` allows the persistence middleware to initialize a fresh store from the seeded storage; each test needs reliable setup and cleanup.
-- **TODO:** Format `cartStore.test-utils.ts`, resolve its Oxlint max-lines warnings, and run coverage.
+- **TODO:** Format `cartStore.test.ts`, resolve its Oxlint max-lines warnings, and run coverage.
 
 ## 2026-12-24 — Product card hover effect
 
@@ -401,3 +401,11 @@
 - **Decision & justification:** Enlarge and lift the image to create the effect that it comes out of the card.
 - **Concepts explained:** None.
 - **TODO:** None.
+
+## 2026-12-24 — Unit test coverage in progress
+
+- **Did:** Added and reviewed tests for the cart store, theme provider/context, and shared UI components. The student ran coverage and reports it is still below the required threshold.
+- **Options considered:** Continue expanding unit tests across uncovered behavior or stop with current coverage; considered the Feature 8 coverage threshold.
+- **Decision & justification:** Continue adding tests because current coverage is too low.
+- **Concepts explained:** Passing targeted suites does not establish that the project-wide coverage threshold is met.
+- **TODO:** Continue tests for uncovered components and behavior; rerun full coverage and resolve outstanding Oxfmt/Oxlint findings.
