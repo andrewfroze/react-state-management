@@ -15,10 +15,14 @@ describe('CatalogCards', () => {
     expect(screen.getByRole('link', { name: product2.title })).toBeInTheDocument();
   });
 
-  it('renders an empty section when products array is empty', () => {
-    const { container } = renderWithProviders(<CatalogCards products={[]} />);
+  it('renders an empty state when products array is empty', () => {
+    renderWithProviders(<CatalogCards products={[]} />);
 
-    expect(container.querySelector('section')).toBeEmptyDOMElement();
+    expect(screen.getByRole('heading', { name: 'No products available' })).toBeInTheDocument();
+
+    expect(
+      screen.getByText('There are currently no products to display. Please check back later.'),
+    ).toBeInTheDocument();
   });
 
   it('adds the selected product to cart', () => {

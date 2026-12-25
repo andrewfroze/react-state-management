@@ -494,6 +494,14 @@
 
 - **Did:** Added an empty-catalog state in `CatalogCards` with the heading `No products available` and a message asking the user to check back later.
 - **Options considered:** Show a clear empty state or leave the catalog area without product feedback; considered what the user should see when there are no products.
-- **Decision & justification:** Show a message for the no-products case so the user gets explicit feedback.
-- **Concepts explained:** Empty data is different from a request failure; the current `productsLoader` throws when the product array is empty.
-- **TODO:** Decide whether an empty API response should reach this empty state or continue to be treated as a loader error.
+- **Decision & justification:** Treat a successful empty array as an empty-catalog case because the student assumes the API may return HTTP 200 with no products.
+- **Concepts explained:** Empty data is different from a request failure; the current `productsLoader` still throws when the product array is empty, so the page test's custom loader does not exercise production behavior.
+- **TODO:** Resolved in the following product-loader entry; format the new loader and catalog tests.
+
+## 2026-12-24 — Empty product response handling
+
+- **Did:** Updated `productsLoader` to pass through a successful empty product array and added tests for product results, an empty result, and propagated API errors.
+- **Options considered:** Treat an empty successful response as an empty catalog or throw a loader error; the choice and rationale are recorded in the empty-catalog entry above.
+- **Decision & justification:** Pass through an empty array because the student assumes the API may return HTTP 200 with no products and wants the catalog empty-state shown.
+- **Concepts explained:** API rejection still propagates to the route error boundary, while a successful empty array renders the catalog's empty-state message.
+- **TODO:** Format `productsLoader.test.ts` and `CatalogCards.test.tsx`.

@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider } from '@/features/theme';
 import { useCartStore } from '@/features/stores/cartStore';
 import type { Product } from '@/shared';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 
 export const product1 = {
   id: 1,
@@ -59,4 +60,22 @@ export const renderWithProviders = (
   );
 
   return render(ui, { wrapper: Wrapper });
+};
+
+interface DataRouterOptions {
+  initialEntries?: string[];
+  initialTheme?: 'light' | 'dark';
+}
+
+export const renderWithDataRouter = (
+  routes: Parameters<typeof createMemoryRouter>[0],
+  { initialEntries = ['/'], initialTheme = 'light' }: DataRouterOptions = {},
+) => {
+  const router = createMemoryRouter(routes, { initialEntries });
+
+  const Wrapper = ({ children }: PropsWithChildren) => (
+    <ThemeProvider initialTheme={initialTheme}>{children}</ThemeProvider>
+  );
+
+  return render(<RouterProvider router={router} />, { wrapper: Wrapper });
 };
