@@ -1,0 +1,136 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-border);
+  box-shadow: var(--shadow);
+  padding: 20px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brandHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+
+.brandMark {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.tagline {
+  position: absolute;
+  top: 100%;
+  padding-top: 10px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-technical);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: 5px;
+  background: var(--cart-button-background);
+  color: var(--cart-button-text);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+.navLink:hover {
+  background: var(--cart-button-hover-background);
+  color: var(--cart-button-hover-text);
+}
+
+.navLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'brand brand'
+      'nav controls';
+    gap: 12px 10px;
+    padding: 12px 14px;
+  }
+
+  .brand {
+    grid-area: brand;
+    min-width: 0;
+    padding-right: 34px;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .tagline {
+    position: static;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding-top: 0;
+    font-size: 0.62rem;
+  }
+
+  .brandMark {
+    top: 12px;
+    right: 14px;
+  }
+
+  .navLink {
+    grid-area: nav;
+    justify-self: start;
+  }
+
+  .controls {
+    grid-area: controls;
+    justify-self: end;
+    gap: 10px;
+    margin-left: 0;
+  }
+}

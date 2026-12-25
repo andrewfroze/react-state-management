@@ -1,0 +1,62 @@
+import type { PropsWithChildren, ReactElement } from 'react';
+import { afterEach, beforeEach } from 'vitest';
+import { cleanup, render } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { ThemeProvider } from '@/features/theme';
+import { useCartStore } from '@/features/stores/cartStore';
+import type { Product } from '@/shared';
+
+export const product1 = {
+  id: 1,
+  title: 'Test Product',
+  price: 29.99,
+  description: 'Test product description',
+  category: 'electronics',
+  image: 'https://example.com/product.jpg',
+  rating: { rate: 4.5, count: 120 },
+} satisfies Product;
+
+export const product2 = {
+  ...product1,
+  id: 2,
+  title: 'Second Product',
+  price: 15.5,
+} satisfies Product;
+
+export const resetCartStore = () => {
+  useCartStore.setState({ items: [], cartOpen: false });
+  useCartStore.persist.clearStorage();
+};
+
+export const setupComponentTests = () => {
+  beforeEach(() => {
+    resetCartStore();
+    localStorage.clear();
+    document.documentElement.dataset.theme = 'light';
+  });
+
+  afterEach(() => {
+    cleanup();
+    resetCartStore();
+    localStorage.clear();
+    delete document.documentElement.dataset.theme;
+  });
+};
+
+interface RenderOptions {
+  initialEntries?: string[];
+  initialTheme?: 'light' | 'dark';
+}
+
+export const renderWithProviders = (
+  ui: ReactElement,
+  { initialEntries = ['/'], initialTheme = 'light' }: RenderOptions = {},
+) => {
+  const Wrapper = ({ children }: PropsWithChildren) => (
+    <ThemeProvider initialTheme={initialTheme}>
+      <MemoryRouter initialEntries={initialEntries}>{children}</MemoryRouter>
+    </ThemeProvider>
+  );
+
+  return render(ui, { wrapper: Wrapper });
+};

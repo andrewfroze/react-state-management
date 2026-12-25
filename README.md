@@ -66,7 +66,7 @@ pnpm build       # type-check + production build
 - **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
 - **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
 - **Vitest + React Testing Library + jsdom + jest-dom** for unit/component tests (a smoke test is in
-  `src/App.test.tsx` — replace it with real tests).
+  `src/app/App.test.tsx` — replace it with real tests).
 - **Playwright** for end-to-end tests (config in `playwright.config.ts`, specs in `e2e/`; a smoke spec is
   included). Vitest owns `src/**`, Playwright owns `e2e/**` — separate globs.
 - **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs
@@ -83,6 +83,12 @@ pnpm build       # type-check + production build
 - **Playwright MCP, opt-in** (`.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`) — see
   [below](#browser-mcp-playwright-opt-in).
 - Optional: add **MSW** yourself if you prefer it over Vitest mocks for the network layer.
+
+## State management rationale
+
+The theme is a global UI setting with only two possible values: light and dark. Components can read the current theme and theme-dependent labels or icons, and the only state operation exposed is a toggle. It requires little business logic and only one operation on the state, so React Context is sufficient for it.
+
+The cart, by contrast, is a list of products with quantities that changes frequently: items are added or removed, quantities are adjusted, and the cart can be cleared. Context is not a good fit for this frequently changing state because every consumer of the context value updates when that value changes. Zustand lets components subscribe to selected parts of the state, avoiding unnecessary re-renders when unrelated parts change.
 
 ## Working with your AI assistant
 
