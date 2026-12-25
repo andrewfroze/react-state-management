@@ -9,7 +9,7 @@ export const productsAPI = {
       });
   },
 
-  getProductById: (id: number): Promise<Product> => {
+  getProductById: (id: number): Promise<Product | null> => {
     return fetch(`https://fakestoreapi.com/products/${id}`)
       .then((response) => response.json())
       .catch(() => {

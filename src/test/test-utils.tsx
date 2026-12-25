@@ -1,7 +1,7 @@
 import type { PropsWithChildren, ReactElement } from 'react';
 import { afterEach, beforeEach } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { type LoaderFunctionArgs, MemoryRouter } from 'react-router-dom';
 import { ThemeProvider } from '@/features/theme';
 import { useCartStore } from '@/features/stores/cartStore';
 import type { Product } from '@/shared';
@@ -79,3 +79,13 @@ export const renderWithDataRouter = (
 
   return render(<RouterProvider router={router} />, { wrapper: Wrapper });
 };
+
+export const createLoaderArgs = (
+  params: Record<string, string | undefined>,
+): LoaderFunctionArgs => ({
+  params,
+  request: new Request('http://localhost/product/1'),
+  url: new URL('http://localhost/product/1'),
+  pattern: '/product/:productId',
+  context: undefined,
+});
