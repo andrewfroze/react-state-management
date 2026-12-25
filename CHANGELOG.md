@@ -417,3 +417,59 @@
 - **Decision & justification:** Continue adding tests because coverage remains below the target.
 - **Concepts explained:** Passing a targeted test group does not confirm the overall coverage threshold.
 - **TODO:** Keep adding tests, rerun project-wide coverage, and format `CartPanel.test.tsx`.
+
+## 2026-12-24 — E2E work prioritized
+
+- **Did:** Paused remaining component-test work and switched focus to Feature 9 (Playwright E2E). The student reports statement coverage is sufficient by the criteria; overall coverage was previously reported below target, so Feature 8 remains open pending full coverage confirmation and component tests if time allows.
+- **Options considered:** Continue component tests now or prioritize E2E journeys; considered the reported statement coverage and the separate Feature 9 requirement.
+- **Decision & justification:** Defer remaining component tests and move to E2E because statement coverage is currently sufficient by the student's assessment; return to component coverage if time remains.
+- **Concepts explained:** Feature 9 requires the key user journeys to run against the built app; the existing smoke spec still expects the obsolete `Mini-shop` heading.
+- **TODO:** Decide E2E journey structure, network strategy, and locator organization before writing specs.
+
+## 2026-12-24 — E2E API stubbing
+
+- **Did:** Chose to stub the products API for Playwright E2E runs.
+- **Options considered:** Stub the response with `page.route` or call the live API; considered CI reliability and what the E2E test should prove. See `docs/README.md` → Playwright / Mock APIs.
+- **Decision & justification:** Stub the API because it returns one page of products and is easy to mock.
+- **Concepts explained:** A deterministic API stub keeps end-to-end tests focused on user-visible app behavior.
+- **TODO:** None; journey grouping and locator organization are recorded in later entries.
+
+## 2026-12-24 — Independent E2E journeys
+
+- **Did:** Chose separate Playwright tests for the required user journeys.
+- **Options considered:** One sequential end-to-end flow or separate tests per journey; considered failure isolation and how clearly each test identifies a broken behavior. See `docs/README.md` → Playwright.
+- **Decision & justification:** Use separate tests so checks stay isolated.
+- **Concepts explained:** Independent tests make a failure easier to attribute to one user journey.
+- **TODO:** Choose inline locators or a shared page-object/helper structure.
+
+## 2026-12-24 — E2E Page Object structure
+
+- **Did:** Chose a Page Object structure for Playwright locators and reusable actions.
+- **Options considered:** Keep role-based locators inline or extract repeated locators/actions into a page object; considered readability, update cost, and expected suite growth. See `docs/README.md` → Playwright.
+- **Decision & justification:** Use a Page Object because it is structurally organized and easy to update and extend.
+- **Concepts explained:** Page objects centralize page-facing locators and actions while tests describe user journeys.
+- **TODO:** None; methods, fixture data, and journey coverage are recorded in later entries.
+
+## 2026-12-24 — E2E actions and product fixture
+
+- **Did:** Defined Page Object actions for the catalog and cart, and chose a local JSON fixture containing the real API response.
+- **Options considered:** Use locally stored API-shaped data or depend on the live API; considered realistic conditions and avoiding an external network dependency. For the Page Object, catalog actions include opening a product, adding it, and increasing quantity; cart actions include opening/closing, removing, clearing, and changing quantity.
+- **Decision & justification:** Store the real API response in a local array so test conditions stay realistic without depending on the external API.
+- **Concepts explained:** A local fixture keeps the response shape representative while making the test network deterministic.
+- **TODO:** None; locator choice and journey mapping are recorded in later entries.
+
+## 2026-12-24 — Semantic E2E locators
+
+- **Did:** Chose Playwright locators based on accessible roles and names.
+- **Options considered:** Use semantic role/name locators or `data-testid`; considered checking user-facing semantics versus coupling tests to implementation details. See `docs/README.md` → Playwright.
+- **Decision & justification:** Prefer accessible roles to verify the interface semantics.
+- **Concepts explained:** Role-based locators find controls by the semantics exposed to users and assistive technology.
+- **TODO:** None; the journeys and Page Object implementation have been added.
+
+## 2026-12-24 — Feature 9 E2E readiness review
+
+- **Did:** Reviewed the four independent Playwright journeys and ran them against the production build with the local API stub; all four passed.
+- **Options considered:** Compared the implemented scenarios with Feature 9's required add-to-cart, quantity change, cart retention across navigation, and theme toggle journeys.
+- **Decision & justification:** Mark the required E2E coverage ready because all four required journeys pass headlessly against the built app.
+- **Concepts explained:** Each test uses a fresh Playwright page context, while cart persistence is checked within its navigation journey.
+- **TODO:** None for Feature 9's stated journeys; cart persistence across a full reload is extra coverage beyond the listed E2E requirement.

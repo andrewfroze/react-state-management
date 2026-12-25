@@ -19,14 +19,21 @@ export const QuantityCounter = ({ item, disableDecrease = true }: QuantityCounte
   return (
     <div className={styles.quantityCounter}>
       <button
+        aria-label="Decrease quantity"
         className={styles.quantityButton}
         onClick={() => decreaseItemQuantity(item.product.id)}
         disabled={disableDecrease && item.quantity <= 1}
       >
         -
       </button>
-      <span className={styles.quantityDisplay}>{item.quantity}</span>
-      <button className={styles.quantityButton} onClick={() => addItem(item.product)}>
+      <span aria-label="Quantity" className={styles.quantityDisplay}>
+        {item.quantity}
+      </span>
+      <button
+        aria-label="Increase quantity"
+        className={styles.quantityButton}
+        onClick={() => addItem(item.product)}
+      >
         +
       </button>
     </div>

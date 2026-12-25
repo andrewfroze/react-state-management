@@ -10,7 +10,7 @@ export const CartPanel = () => {
   const items = useCartStore((state) => state.items);
 
   return (
-    <div className={`${styles.cartPanel} weathered-surface`}>
+    <section aria-label="Shopping Cart" className={`${styles.cartPanel} weathered-surface`}>
       <div className={styles.panelHeader}>
         <h2>Shopping Cart</h2>
         <button
@@ -33,13 +33,13 @@ export const CartPanel = () => {
           </ul>
           <div className={styles.totalPrice}>
             <span>Total Price</span>
-            <strong>${calculateCartTotal(items).toFixed(2)}</strong>
+            <strong aria-label="Total Price">${calculateCartTotal(items).toFixed(2)}</strong>
           </div>
           <button className={styles.clearCartButton} onClick={clearCart}>
             Clear Cart
           </button>
         </>
       )}
-    </div>
+    </section>
   );
 };
