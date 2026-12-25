@@ -505,3 +505,11 @@
 - **Decision & justification:** Pass through an empty array because the student assumes the API may return HTTP 200 with no products and wants the catalog empty-state shown.
 - **Concepts explained:** API rejection still propagates to the route error boundary, while a successful empty array renders the catalog's empty-state message.
 - **TODO:** Format `productsLoader.test.ts` and `CatalogCards.test.tsx`.
+
+## 2026-12-24 — Flatten nested component CSS
+
+- **Did:** Rewrote nested rules in `ProductCard.module.css` and `CartItem.module.css` as flat selectors to avoid jsdom CSS parser warnings.
+- **Options considered:** Flatten the CSS nesting or keep it and adjust test-environment style processing; considered warning noise and stylesheet readability.
+- **Decision & justification:** Flatten the rules to remove jsdom warnings without changing the test environment.
+- **Concepts explained:** Vite handles CSS nesting in the production build, while jsdom's CSS parser does not accept the nested rules in these stylesheets.
+- **TODO:** None.

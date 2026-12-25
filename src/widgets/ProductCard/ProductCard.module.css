@@ -24,67 +24,67 @@
     border-color 300ms ease,
     box-shadow 300ms ease,
     transform 300ms ease;
+}
 
-  &:hover {
-    box-shadow: var(--card-hover-shadow);
-    transform: translateY(-4px);
+.productCard:hover {
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-4px);
+}
 
-    & .productImage {
-      scale: 1.5;
-      transform: translateY(-10px);
-    }
-  }
+.productCard:hover .productImage {
+  scale: 1.5;
+  transform: translateY(-10px);
+}
 
-  .productImage {
-    transition:
-      scale 300ms ease,
-      transform 300ms ease;
-  }
+.productCard .productImage {
+  transition:
+    scale 300ms ease,
+    transform 300ms ease;
+}
 
-  .productLink::after {
-    position: absolute;
-    z-index: 1;
-    border-radius: inherit;
-    content: '';
-    inset: 0;
-  }
+.productCard .productLink::after {
+  position: absolute;
+  z-index: 1;
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+}
 
-  .addToCartButton {
-    padding: 8px 12px;
-    border: 1px solid var(--color-primary);
-    border-radius: 5px;
-    background: var(--cart-button-background);
-    color: var(--cart-button-text);
-    font-family: var(--font-technical);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-  }
+.productCard .addToCartButton {
+  padding: 8px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: 5px;
+  background: var(--cart-button-background);
+  color: var(--cart-button-text);
+  font-family: var(--font-technical);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
 
-  .addToCartButton:hover {
-    background: var(--cart-button-hover-background);
-    color: var(--cart-button-hover-text);
-  }
+.productCard .addToCartButton:hover {
+  background: var(--cart-button-hover-background);
+  color: var(--cart-button-hover-text);
+}
 
-  .addToCartButton:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-  }
+.productCard .addToCartButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
 
-  .productLink:focus-visible {
-    outline: none;
-  }
+.productCard .productLink:focus-visible {
+  outline: none;
+}
 
-  .productLink:focus-visible::after {
-    outline: 2px solid currentColor;
-    outline-offset: 5px;
-  }
+.productCard .productLink:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
 
-  .cartControls {
-    position: relative;
-    z-index: 2;
-  }
+.productCard .cartControls {
+  position: relative;
+  z-index: 2;
 }
 
 .productCode,
@@ -129,14 +129,14 @@
     auto,
     180px 180px;
   background-blend-mode: var(--surface-wear-blend);
+}
 
-  img {
-    max-width: 100%;
-    max-height: 88px;
-    object-fit: contain;
-    filter: var(--card-image-shadow);
-    transition: filter 0.3s ease;
-  }
+.productImageFrame img {
+  max-width: 100%;
+  max-height: 88px;
+  object-fit: contain;
+  filter: var(--card-image-shadow);
+  transition: filter 0.3s ease;
 }
 
 .productCard:hover .productImageFrame img {
