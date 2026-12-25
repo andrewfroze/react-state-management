@@ -16,7 +16,7 @@ describe('QuantityCounter', () => {
     useCartStore.getState().addItem(product1);
 
     renderWithProviders(<QuantityCounter item={{ product: product1, quantity: 2 }} />);
-    fireEvent.click(screen.getByRole('button', { name: '+' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Increase quantity' }));
 
     expect(useCartStore.getState().items[0]?.quantity).toBe(3);
   });
@@ -25,7 +25,7 @@ describe('QuantityCounter', () => {
     useCartStore.getState().addItem(product1);
 
     renderWithProviders(<QuantityCounter item={{ product: product1, quantity: 2 }} />);
-    fireEvent.click(screen.getByRole('button', { name: '-' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Decrease quantity' }));
 
     expect(useCartStore.getState().items[0]?.quantity).toBe(1);
   });
@@ -34,13 +34,13 @@ describe('QuantityCounter', () => {
       <QuantityCounter item={{ product: product1, quantity: 1 }} disableDecrease={true} />,
     );
 
-    expect(screen.getByRole('button', { name: '-' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Decrease quantity' })).toBeDisabled();
   });
   it('allows decrease when disableDecrease is false', () => {
     renderWithProviders(
       <QuantityCounter item={{ product: product1, quantity: 1 }} disableDecrease={false} />,
     );
 
-    expect(screen.getByRole('button', { name: '-' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Decrease quantity' })).toBeEnabled();
   });
 });

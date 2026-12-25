@@ -61,7 +61,7 @@ describe('CartItem', () => {
       </ul>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: '+' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Increase quantity' }));
 
     expect(useCartStore.getState().items[0]?.quantity).toBe(2);
   });
