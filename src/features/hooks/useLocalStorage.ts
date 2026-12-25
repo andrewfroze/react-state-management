@@ -5,8 +5,13 @@ const useLocalStorage = <T>(
   key: string,
   initialValue: T,
   validate: (value: unknown) => value is T,
+  useInitialValue = false,
 ) => {
   const [storedValue, setStoredValue] = useState<T>(() => {
+    if (useInitialValue) {
+      return initialValue;
+    }
+
     try {
       const item = window.localStorage.getItem(key);
 

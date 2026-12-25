@@ -14,7 +14,7 @@ describe('App', () => {
       title: 'WASTELAND',
     },
   ] as const)('renders correctly with %s theme', async ({ theme, title }) => {
-    localStorage.setItem('mini-shop-theme', theme);
+    localStorage.setItem('mini-shop-theme', JSON.stringify(theme));
 
     render(<App />);
 

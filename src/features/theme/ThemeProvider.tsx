@@ -27,17 +27,34 @@ const getPreferredTheme = (): Theme => {
   return 'light';
 };
 
-const getInitialTheme = (): Theme => {
-  const storedTheme = localStorage.getItem(STORAGE_KEY) as Theme | null;
+const getInitialTheme = (initialTheme?: Theme): Theme => {
+  if (initialTheme) {
+    return initialTheme;
+  }
 
-  return storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : getPreferredTheme();
+  const storedTheme = localStorage.getItem(STORAGE_KEY);
+
+  if (storedTheme) {
+    try {
+      const parsedTheme: unknown = JSON.parse(storedTheme);
+
+      if (parsedTheme === 'dark' || parsedTheme === 'light') {
+        return parsedTheme;
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  return getPreferredTheme();
 };
 
 export const ThemeProvider = ({ children, initialTheme }: ThemeProviderProps) => {
   const [theme, setTheme] = useLocalStorage(
     STORAGE_KEY,
-    initialTheme ?? getInitialTheme(),
+    getInitialTheme(initialTheme),
     (value): value is Theme => value === 'light' || value === 'dark',
+    initialTheme !== undefined,
   );
 
   useEffect(() => {
