@@ -3,10 +3,10 @@ import wastelandMark from '@/shared/assets/wasteland-mark.svg';
 import atomicMark from '@/shared/assets/atomic-mark.svg';
 import wastelandCartMark from '@/shared/assets/wasteland-cart-mark.svg';
 import shoppingBagMark from '@/shared/assets/shopping-bag-mark.svg';
-import errorLight from '@/shared/assets/error-light.png';
-import errorDark from '@/shared/assets/error-dark.png';
-import notFoundLight from '@/shared/assets/404-light.png';
-import notFoundDark from '@/shared/assets/404-dark.png';
+import errorLight from '@/shared/assets/error-light.webp';
+import errorDark from '@/shared/assets/error-dark.webp';
+import notFoundLight from '@/shared/assets/404-light.webp';
+import notFoundDark from '@/shared/assets/404-dark.webp';
 
 export type Theme = 'light' | 'dark';
 

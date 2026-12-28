@@ -7,7 +7,7 @@ import {
   type ThemeAssetKey,
   type ThemeTextKey,
 } from './ThemeContext';
-import useLocalStorage from '@/features/hooks/useLocalStorage.ts';
+import useLocalStorage from '@/features/hooks/useLocalStorage';
 
 const STORAGE_KEY = 'mini-shop-theme';
 
