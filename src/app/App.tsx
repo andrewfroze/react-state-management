@@ -1,6 +1,9 @@
 import { RouterProvider } from 'react-router-dom';
 import router from '@/app/router/router';
 import { ThemeProvider } from '@/features/theme';
+import { QueryClientProvider } from '@tanstack/react-query';
+
+import { queryClient } from '@/shared';
 
 /**
  * Placeholder starting point.
@@ -12,8 +15,10 @@ import { ThemeProvider } from '@/features/theme';
  */
 export function App() {
   return (
-    <ThemeProvider>
-      <RouterProvider router={router} />
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }

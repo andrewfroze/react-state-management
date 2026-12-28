@@ -22,7 +22,7 @@ export const ErrorPage = () => {
     <ErrorWidget
       title="Something went wrong!"
       message={getErrorMessage(error)}
-      description="Looks like something went wrong in the wasteland. Don't worry, you can always return to safety."
+      description="Looks like something went wrong. Don't worry, you can always return to safety."
       imageSrc={getThemeAsset('errorIllustration')}
       imageAlt=""
       returnLabel="Return to Shop"

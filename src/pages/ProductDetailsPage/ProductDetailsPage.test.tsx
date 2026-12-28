@@ -1,20 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import { useCartStore } from '@/features/stores/cartStore';
-import { product1, renderWithDataRouter, setupComponentTests } from '@/test/test-utils';
+import { product1, renderWithProviders, setupComponentTests } from '@/test/test-utils';
 import { ProductDetailsPage } from '@/pages';
+import { productsAPI } from '@/shared/api/productsAPI.ts';
+import { Route, Routes } from 'react-router-dom';
 
 setupComponentTests();
 
 const renderProductDetailsPage = () => {
-  renderWithDataRouter(
-    [
-      {
-        path: '/product/:productId',
-        element: <ProductDetailsPage />,
-        loader: () => product1,
-      },
-    ],
+  vi.spyOn(productsAPI, 'getProductById').mockResolvedValue(product1);
+
+  renderWithProviders(
+    <Routes>
+      <Route path="/product/:productId" element={<ProductDetailsPage />} />
+    </Routes>,
     {
       initialEntries: ['/product/1'],
     },

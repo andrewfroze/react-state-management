@@ -1,9 +1,17 @@
-import { useLoaderData } from 'react-router-dom';
-import type { Product } from '@/shared';
 import { CatalogCards } from '@/widgets/CatalogCards';
+import { useProducts } from '@/shared';
+import { LoadingIndicator } from '@/shared';
 
 export const CatalogPage = () => {
-  const products = useLoaderData<Product[]>();
+  const { data, isPending, isError } = useProducts();
 
-  return <CatalogCards products={products} />;
+  if (isError) {
+    throw new Error('Failed to fetch products.');
+  }
+
+  if (isPending) {
+    return <LoadingIndicator />;
+  }
+
+  return <CatalogCards products={data} />;
 };

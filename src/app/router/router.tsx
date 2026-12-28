@@ -1,8 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import RootLayout from '@/app/router/RootLayout';
 import { CatalogPage, NotFoundPage, ProductDetailsPage, ErrorPage } from '@/pages';
-import { productsLoader } from './loaders/productsLoader/productsLoader';
-import { productDetailsLoader } from './loaders/productDetailsLoader/productDetailsLoader';
 
 const router = createBrowserRouter(
   [
@@ -13,13 +11,11 @@ const router = createBrowserRouter(
       children: [
         {
           path: '/',
-          loader: productsLoader,
           errorElement: <ErrorPage />,
           element: <CatalogPage />,
         },
         {
           path: '/product/:productId',
-          loader: productDetailsLoader,
           errorElement: <ErrorPage />,
           element: <ProductDetailsPage />,
         },

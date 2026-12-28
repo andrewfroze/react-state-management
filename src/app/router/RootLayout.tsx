@@ -13,7 +13,7 @@ const RootLayout = ({ isLoading }: RootLayoutProps) => {
   return (
     <>
       <Header />
-      <main>{isLoading ? <LoadingIndicator isLoading={isLoading} /> : <Outlet />}</main>
+      <main>{isLoading ? <LoadingIndicator /> : <Outlet />}</main>
     </>
   );
 };

@@ -6,23 +6,15 @@ import { screen } from '@testing-library/react';
 setupComponentTests();
 
 describe('LoadingIndicator', () => {
-  it('does not render when loading is false', () => {
-    renderWithProviders(<LoadingIndicator isLoading={false} />);
-
-    expect(screen.queryByRole('heading', { name: 'PLEASE WAIT...' })).not.toBeInTheDocument();
-
-    expect(screen.queryByText('Atomic reactor is running')).not.toBeInTheDocument();
-  });
-
-  it('renders loading content when loading is true', () => {
-    renderWithProviders(<LoadingIndicator isLoading={true} />);
+  it('renders loading content', () => {
+    renderWithProviders(<LoadingIndicator />);
 
     expect(screen.getByRole('heading', { name: 'PLEASE WAIT...' })).toBeInTheDocument();
     expect(screen.getByText('Atomic reactor is running')).toBeInTheDocument();
   });
 
   it('renders light theme content', () => {
-    renderWithProviders(<LoadingIndicator isLoading />, {
+    renderWithProviders(<LoadingIndicator />, {
       initialTheme: 'light',
     });
 
@@ -30,7 +22,7 @@ describe('LoadingIndicator', () => {
   });
 
   it('renders dark theme content', () => {
-    renderWithProviders(<LoadingIndicator isLoading />, {
+    renderWithProviders(<LoadingIndicator />, {
       initialTheme: 'dark',
     });
 

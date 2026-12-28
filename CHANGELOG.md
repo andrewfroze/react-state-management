@@ -513,3 +513,44 @@
 - **Decision & justification:** Flatten the rules to remove jsdom warnings without changing the test environment.
 - **Concepts explained:** Vite handles CSS nesting in the production build, while jsdom's CSS parser does not accept the nested rules in these stylesheets.
 - **TODO:** None.
+
+## 2026-12-28 — TanStack Query integration direction
+
+- **Did:** Chose to keep React Router loaders as the owners of product loading while adding TanStack Query caching.
+- **Options considered:** Keep loaders as the loading boundary and use the query cache from them, or move remote-data ownership into page components with `useQuery`; considered preserving loading state, loading ownership, and error handling. See `docs/router.md` and the official TanStack Query guides for [query options](https://tanstack.com/query/latest/docs/framework/react/guides/query-options) and [router integration](https://tanstack.com/query/latest/docs/framework/react/guides/prefetching).
+- **Decision & justification:** Keep the current structure because it is important to preserve the loading state, loaders as the loading owners, and the existing error handlers.
+- **Concepts explained:** Query options can share query keys and functions; loaders can prime/read the query cache while pages continue consuming loader data.
+- **TODO:** Decide where shared product query options and the QueryClient access belong, then connect both loaders to the cache.
+
+## 2026-12-28 — Shared product query options
+
+- **Did:** Chose to keep product query options in one shared module.
+- **Options considered:** Define options centrally in a product query module or locally beside each loader; considered central management and reuse. See the official TanStack Query guide for [query options](https://tanstack.com/query/latest/docs/framework/react/guides/query-options).
+- **Decision & justification:** Put them in a shared module “чтобы менеджить все в одном месте.”
+- **Concepts explained:** A shared query-options factory can keep a query key and its fetch function together for reuse.
+- **TODO:** Decide how loaders receive the shared QueryClient, then connect both loaders to the cache.
+
+## 2026-12-28 — Query ownership moved to pages
+
+- **Did:** Replaced the earlier loader-owned fetching direction with component-owned queries using TanStack Query; the shared product query-options module remains the chosen place for query definitions.
+- **Options considered:** Keep React Router loaders as the loading boundary or move product queries into page components; considered architecture complexity and ownership of loading and errors. See the official TanStack Query guides for [queries](https://tanstack.com/query/latest/docs/framework/react/guides/queries) and [query options](https://tanstack.com/query/latest/docs/framework/react/guides/query-options).
+- **Decision & justification:** Call queries in components “чтобы упростить архитектуру.”
+- **Concepts explained:** With component queries, `useLoaderData` and loader-driven navigation loading no longer provide product data/status; each query consumer must render query loading and error states, or route query errors into an error boundary.
+- **TODO:** Decide whether query errors should be rendered by the pages or sent to the existing React Router error page; then remove the obsolete loaders and connect both pages to the shared query options.
+
+## 2026-12-28 — Query errors use the error boundary
+
+- **Did:** Chose to send query errors to an error boundary when moving data queries into page components.
+- **Options considered:** Render query errors in each page or send them to the existing error page through an error boundary; considered reuse of current error UI and whether `ErrorPage` needs changes. See the [TanStack Query error boundary reference](https://tanstack.com/query/latest/docs/framework/react/reference/functions/QueryErrorResetBoundary).
+- **Decision & justification:** Use the error boundary because “это должно предотвратить переделку вызова ErrorPage.”
+- **Concepts explained:** Query state is exposed to components, while configured query errors can be thrown during rendering and handled by an error boundary.
+- **Skills used:** /debug-coach, /review
+- **TODO:** Fix the stale LoadingIndicator call sites and update page tests to provide a QueryClient and control query results; rerun typecheck, tests, and format checks.
+
+## 2026-12-28 — Mock product API in page tests
+
+- **Did:** Chose to mock `productsAPI` for page tests after moving product loading from route loaders to TanStack Query hooks.
+- **Options considered:** Mock the API functions below the query hooks or mock the query hooks themselves; considered whether tests should exercise query integration and verify page rendering for specific API responses. See `docs/README.md` → Vitest / RTL.
+- **Decision & justification:** Mock `productsAPI` “чтобы проверять страницу при определенных ответах api.”
+- **Concepts explained:** With an API-level mock, query hooks still execute and cache behavior remains in the tested path; each test should use a fresh QueryClient or clear its cache to avoid cross-test data reuse.
+- **TODO:** Replace page tests’ loader fixtures with per-test API responses and add QueryClientProvider to the test render helper.

@@ -2,16 +2,8 @@ import atomicOrbits from '@/shared/assets/atomic-orbits.svg';
 import { useTheme } from '@/features/theme';
 import styles from './LoadingIndicator.module.css';
 
-interface LoadingIndicatorProps {
-  isLoading: boolean;
-}
-
-export const LoadingIndicator = ({ isLoading }: LoadingIndicatorProps) => {
+export const LoadingIndicator = () => {
   const { getThemeText } = useTheme();
-
-  if (!isLoading) {
-    return null;
-  }
 
   return (
     <section className={styles.loader} aria-busy="true" aria-live="polite">
