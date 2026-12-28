@@ -32,14 +32,12 @@
 }
 
 .productCard:hover .productImage {
-  scale: 1.5;
-  transform: translateY(-10px);
+  transform: translateY(-10px) scale(1.5);
+  filter: var(--card-image-hover-shadow);
 }
 
 .productCard .productImage {
-  transition:
-    scale 300ms ease,
-    transform 300ms ease;
+  transition: transform 300ms ease;
 }
 
 .productCard .productLink::after {
@@ -137,10 +135,6 @@
   object-fit: contain;
   filter: var(--card-image-shadow);
   transition: filter 0.3s ease;
-}
-
-.productCard:hover .productImageFrame img {
-  filter: var(--card-image-hover-shadow);
 }
 
 .productCode {
