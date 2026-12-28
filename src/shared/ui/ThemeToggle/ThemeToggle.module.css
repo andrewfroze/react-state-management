@@ -1,0 +1,56 @@
+.themeControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.themeSwitch {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.themeSwitch::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transform: translateX(-10px);
+  transition:
+    transform 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+.themeSwitch:checked {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.themeSwitch:checked::before {
+  background: var(--color-primary);
+  transform: translateX(10px);
+}
+
+.themeSwitch:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .themeSwitch {
+    appearance: auto;
+  }
+
+  .themeSwitch::before {
+    content: none;
+  }
+}
