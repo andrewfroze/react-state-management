@@ -7,14 +7,13 @@ import { useTheme } from '@/features/theme';
 
 export const CartSummary = () => {
   const { getThemeAsset } = useTheme();
-  const { items, cartOpen, toggleCartOpen } = useCartStore(
+  const { cartOpen, toggleCartOpen } = useCartStore(
     useShallow((state) => ({
-      items: state.items,
       cartOpen: state.cartOpen,
       toggleCartOpen: state.toggleCartOpen,
     })),
   );
-  const itemCount = calculateCartItemCount(items);
+  const itemCount = useCartStore((state) => calculateCartItemCount(state.items));
   const countLabel = itemCount === 1 ? 'item' : 'items';
 
   return (
